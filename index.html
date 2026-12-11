@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Приглашение Ирины</title>
-<meta name="claude:search" content="Интерактивная цифровая открытка-приглашение на день рождения 31 декабря в новогоднем стиле: тёмно-зелёный, золото, шампанское и белый. Сначала конверт с золотой сургучной печатью, по нажатию он раскрывается с золотыми искрами, появляются письмо-приглашение, детали праздника, кнопка маршрута с выбором Google Карт, Waze или Apple Карт, обратный отсчёт, кнопки ответа, музыка и кнопка «Поделиться». Падает снег, мерцают гирлянды, ёлочные ветви с игрушками; похоже на премиальную электронную свадебную открытку.">
-<meta name="theme-color" content="#0b2a1d">
+<meta name="claude:search" content="Тёплая золотая новогодняя открытка-приглашение. Интерактивная цифровая открытка-приглашение на день рождения 31 декабря в новогоднем стиле: тёмно-зелёный, золото, шампанское и белый. Сначала конверт с золотой сургучной печатью, по нажатию он раскрывается с золотыми искрами, появляются письмо-приглашение, детали праздника, кнопка маршрута с выбором Google Карт, Waze или Apple Карт, обратный отсчёт, кнопки ответа, музыка и кнопка «Поделиться». Падает снег, мерцают гирлянды, ёлочные ветви с игрушками; похоже на премиальную электронную свадебную открытку.">
+<meta name="theme-color" content="#2a1c0c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="💌">
 <meta property="og:url" content="https://superintelligencehub.github.io/Irina/">
@@ -21,11 +21,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Marck+Script&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--g0:#06180f;--g1:#0b2a1d;--g2:#124030;--gold:#dcb66b;--gold2:#f3d99c;--champ:#f4e6c9;--paper:#f8efdc;--ink:#fbf6ea;--soft:#cdd8cf;--line:rgba(220,182,107,.35)}
+:root{color-scheme:dark;--gold:#d9a94e;--gold2:#f3d38c;--deep:#7a5520;--ink:#fff6e6;--brown:#3b2a14;--brown2:#6b4a1f;--paper:#fdf5e3;--green:#0f3526;--soft:#f1dfbf;--line:rgba(217,169,78,.45)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#14432f,var(--g1) 45%,var(--g0));background-attachment:fixed;color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p{margin:0}
+html{background:#1a1109;overflow-x:clip}
+body{margin:0;color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;background:radial-gradient(120% 80% at 50% 40%,transparent 40%,rgba(20,10,2,.55)),url(bg.jpg) center/cover fixed,#1a1109}
+h1,h2,h3,h4,p{margin:0}
 button{font:inherit;cursor:pointer}
 canvas.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #snow{z-index:0}#fx{z-index:40}
@@ -36,33 +37,43 @@ canvas.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 <canvas class="layer" id="snow"></canvas>
 
 <style>
-.screen1{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,40px);padding:24px 16px max(24px,env(safe-area-inset-bottom));transition:opacity 1s ease,transform 1.2s ease}
-body.opened .screen1{opacity:0;transform:scale(1.08);pointer-events:none}
-.branch{position:absolute;pointer-events:none;width:min(46vw,260px);height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
+.screen1{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3.5vh,34px);padding:24px 16px max(24px,env(safe-area-inset-bottom));transition:opacity 1s ease,transform 1.2s ease}
+body.opened .screen1{opacity:0;transform:scale(1.06);pointer-events:none}
+.branch{position:absolute;pointer-events:none;width:min(46vw,260px);height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
 .b-tl{top:-6px;left:-14px}.b-tr{top:-6px;right:-14px;transform:scaleX(-1)}
-.b-bl{bottom:-10px;left:-18px;transform:scaleY(-1);opacity:.85}.b-br{bottom:-10px;right:-18px;transform:scale(-1,-1);opacity:.85}
-.envwrap{perspective:1400px;width:min(88vw,400px);animation:float 5s ease-in-out infinite}
+.b-bl{bottom:-10px;left:-18px;transform:scaleY(-1)}.b-br{bottom:-10px;right:-18px;transform:scale(-1,-1)}
+.envwrap{position:relative;perspective:1100px;width:min(86vw,400px);animation:float 5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
-.env{position:relative;width:100%;aspect-ratio:10/7}
-.env .back{position:absolute;inset:0;border-radius:12px;background:linear-gradient(160deg,#164a37,#0c2c20);box-shadow:0 34px 70px rgba(0,0,0,.55),0 0 0 1px rgba(220,182,107,.25)}
-.letter{position:absolute;left:6%;right:6%;top:7%;height:86%;z-index:2;border-radius:8px;background:linear-gradient(180deg,#fbf4e4,#efe0bf);box-shadow:inset 0 0 0 1px rgba(160,120,50,.3),inset 0 0 0 6px #fbf4e4,inset 0 0 0 7px rgba(185,140,60,.55);display:grid;place-items:center;text-align:center;color:#204a37;transition:transform 1.1s cubic-bezier(.3,.8,.25,1)}
-.letter b{display:block;font:italic 500 clamp(30px,8vw,40px)/1 "Playfair Display",Georgia,serif;color:#8a6223}
-.letter span{font:600 13px Manrope,sans-serif;color:#5c7a68;margin-top:6px;display:block}
-.pocket{position:absolute;inset:0;z-index:3;border-radius:12px;overflow:hidden;clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%);background:linear-gradient(200deg,#185239 0%,#0f3527 60%,#0b2a1e)}
-.pocket::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(0,0,0,.22) 50%,transparent 70%),linear-gradient(to top left,transparent 49.6%,rgba(255,255,255,.05) 50%,transparent 70%)}
+.env{position:relative;width:100%;aspect-ratio:10/7;transform-style:preserve-3d;transform:rotateX(var(--ex,10deg)) rotateY(var(--ey,-10deg));transition:transform .5s ease-out,opacity .8s ease}
+.env>*{position:absolute;backface-visibility:hidden}
+.gold-foil{background:linear-gradient(135deg,#f9e2a6 0%,#dcab52 28%,#f6d58e 46%,#c99442 64%,#f2cf86 82%,#b3802f 100%)}
+.env .back{inset:0;border-radius:12px;box-shadow:0 34px 70px rgba(0,0,0,.6);transform:translateZ(0)}
+.env .back::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.5) 0 1px,transparent 2px) 0 0/23px 19px,radial-gradient(circle at 70% 60%,rgba(255,250,220,.45) 0 1px,transparent 2px) 0 0/31px 27px;opacity:.7}
+.letter{left:6%;right:6%;top:7%;height:86%;border-radius:8px;background:linear-gradient(180deg,#fffaf0,#f3e3c2);box-shadow:inset 0 0 0 1px rgba(160,120,50,.3),inset 0 0 0 6px #fffaf0,inset 0 0 0 7px rgba(185,140,60,.55);display:grid;place-items:center;text-align:center;color:var(--brown);transform:translateZ(1px);transition:transform 1.1s cubic-bezier(.3,.8,.25,1),opacity .6s ease}
+.letter b{display:block;font:400 clamp(24px,6.6vw,32px)/1.15 "Marck Script",cursive;color:var(--brown);padding:0 8%}
+.letter svg{width:26px;height:24px;margin-top:6px}
+.pocket{inset:0;border-radius:12px;overflow:hidden;clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%);transform:translateZ(2px);background:linear-gradient(200deg,#f3d08a 0%,#d6a24c 45%,#b98632 100%)}
+.pocket::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(90,55,10,.25) 50%,transparent 70%),linear-gradient(to top left,transparent 49.6%,rgba(255,255,255,.18) 50%,transparent 70%)}
 .pocket svg{position:absolute;inset:0;width:100%;height:100%}
-.envtext{position:absolute;left:0;right:0;bottom:9%;z-index:4;text-align:center;font:italic 500 clamp(20px,5.6vw,25px)/1.25 "Cormorant Garamond",Georgia,serif;color:var(--champ);padding:0 14%;text-shadow:0 1px 8px rgba(0,0,0,.5);pointer-events:none}
-.flap{position:absolute;left:0;right:0;top:0;height:50%;z-index:5;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#1b5a40,#113d2c);transition:transform .9s cubic-bezier(.45,.1,.25,1),z-index 0s .45s}
-.flap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.25));}
-.seal{position:absolute;left:50%;top:50%;z-index:6;width:clamp(64px,18vw,82px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#fff3cc 0,#f0cd7e 18%,#c9963f 46%,#93641f 74%,#6e4813 100%);box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 0 0 4px rgba(255,236,190,.25),inset 0 0 0 7px rgba(110,72,19,.55),inset 0 -6px 10px rgba(80,50,10,.5);transition:transform .45s ease,opacity .45s ease}
-.seal::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:radial-gradient(circle,transparent 62%,rgba(160,110,40,.9) 63%,rgba(120,80,25,.9) 70%,transparent 71%);-webkit-mask:repeating-conic-gradient(#000 0 9deg,transparent 9deg 12deg);mask:repeating-conic-gradient(#000 0 9deg,transparent 9deg 12deg)}
-.seal i{font:italic 500 clamp(30px,8vw,38px)/1 "Playfair Display",Georgia,serif;color:#6b4512;text-shadow:0 1px 0 rgba(255,240,200,.7),0 -1px 0 rgba(60,35,5,.5)}
-body.o1 .seal{transform:scale(1.35);opacity:0}
-body.o2 .flap{transform:rotateX(180deg);z-index:1}
-body.o3 .letter{transform:translateY(-52%);z-index:7}
-.openbtn{position:relative;z-index:2;min-height:56px;padding:0 30px;border:0;border-radius:999px;background:linear-gradient(180deg,#f6dea4,#d3a552);color:#1a3a2a;font:700 17px Manrope,sans-serif;box-shadow:0 10px 30px rgba(220,182,107,.35),inset 0 1px 0 rgba(255,255,255,.6);animation:glow 2.4s ease-in-out infinite}
-.openbtn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-@keyframes glow{50%{box-shadow:0 10px 44px rgba(243,217,156,.6),inset 0 1px 0 rgba(255,255,255,.6)}}
+.flap{left:0;right:0;top:0;height:50%;transform-origin:50% 0;transform-style:preserve-3d;transform:rotateX(0deg) translateZ(4px);transition:transform 1s cubic-bezier(.45,.1,.25,1);backface-visibility:visible!important}
+.flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden}
+.flap .ff{background:linear-gradient(180deg,#f8dc9c,#d9a74e 70%,#c08a38)}
+.flap .fb{transform:rotateX(180deg);background:linear-gradient(0deg,rgba(217,169,78,.35),transparent 60%),repeating-linear-gradient(45deg,#fbf0d6 0 7px,#f1dfb6 7px 14px)}
+.seal{left:50%;top:50%;width:clamp(66px,18vw,84px);aspect-ratio:1;margin:calc(clamp(66px,18vw,84px)/-2) 0 0 calc(clamp(66px,18vw,84px)/-2);transform:translateZ(6px);transition:transform .45s ease,opacity .45s ease}
+.seal svg{width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(70,40,5,.5))}
+.bow{left:-9%;top:-14%;width:42%;transform:translateZ(7px);pointer-events:none}
+body.o1 .seal{transform:translateZ(6px) scale(1.4);opacity:0}
+body.o2 .flap{transform:rotateX(180deg) translateZ(4px)}
+body.o3 .letter{transform:translateY(-60%) translateZ(1px)}
+body.o4 .letter{transform:translateY(-70%) translateZ(520px) rotateX(-6deg);opacity:0;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .5s ease .45s}
+body.o4 .env{transform:rotateX(62deg) translateY(30%) scale(.8)!important;opacity:0;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .7s ease .3s}
+.envtext{font:400 clamp(26px,7.4vw,34px)/1.2 "Marck Script",cursive;color:#fff1d2;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 30px rgba(255,200,110,.35)}
+.openbtn{position:relative;overflow:hidden;min-height:58px;padding:0 32px;border:1px solid rgba(255,230,170,.7);border-radius:999px;background:linear-gradient(180deg,#b5813a,#7c521c);color:#fff4dc;font:400 21px "Cormorant Garamond",Georgia,serif;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 26px rgba(255,190,90,.45),inset 0 1px 0 rgba(255,240,200,.5);animation:glow 2.4s ease-in-out infinite}
+.openbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,40%{background-position:150% 0}100%{background-position:-150% 0}}
+@keyframes glow{50%{box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 44px rgba(255,200,110,.7),inset 0 1px 0 rgba(255,240,200,.5)}}
+.openbtn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+body.o4 .openbtn,body.o4 .envtext{opacity:0;transform:translateY(20px);transition:all .5s}
 </style>
 <section class="screen1" id="s1" aria-label="Конверт с приглашением">
   <svg class="branch b-tl" data-branch viewBox="0 0 260 200" aria-hidden="true"></svg>
@@ -71,92 +82,170 @@ body.o3 .letter{transform:translateY(-52%);z-index:7}
   <svg class="branch b-br" data-branch viewBox="0 0 260 200" aria-hidden="true"></svg>
   <div class="envwrap">
     <div class="env" id="env">
-      <div class="back"></div>
-      <div class="letter"><div><b>Ирина</b><span>31 декабря · 15:30</span></div></div>
-      <div class="pocket"><svg viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 35 L100 0" fill="none" stroke="#dcb66b" stroke-opacity=".55" stroke-width=".35"/><rect x="1.2" y="1.2" width="97.6" height="67.6" rx="1.5" fill="none" stroke="#dcb66b" stroke-opacity=".35" stroke-width=".25"/></svg></div>
-      <p class="envtext">Для тебя особенное приглашение…</p>
-      <div class="flap"></div>
-      <div class="seal" aria-hidden="true"><i>И</i></div>
+      <div class="back gold-foil"></div>
+      <div class="letter"><div><b>Для тебя особенное приглашение…</b><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M13 21C6 16 2 12 2 7.5 2 4.5 4.4 2.5 7 2.5c2.3 0 4.2 1.3 6 3.6 1.8-2.3 3.7-3.6 6-3.6 2.6 0 5 2 5 5 0 4.5-4 8.5-11 13.5z" fill="none" stroke="#6b4a1f" stroke-width="1.6"/></svg></div></div>
+      <div class="pocket"><svg viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 35 L100 0" fill="none" stroke="#fff3d0" stroke-opacity=".7" stroke-width=".4"/><rect x="1.2" y="1.2" width="97.6" height="67.6" rx="1.5" fill="none" stroke="#fff3d0" stroke-opacity=".5" stroke-width=".3"/></svg></div>
+      <div class="flap"><i class="ff"></i><i class="fb"></i></div>
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><radialGradient id="wx" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff2c4"/><stop offset=".35" stop-color="#e3b55e"/><stop offset=".75" stop-color="#a87428"/><stop offset="1" stop-color="#7a5017"/></radialGradient></defs><path d="M50 3c6 0 8 4 13 5s10-1 13 3 1 9 4 13 8 5 8 11-5 7-5 12 4 8 1 12-8 2-11 6-3 9-8 11-8-2-13-2-8 4-13 2-4-7-8-11-9-2-11-6 2-8 1-12-6-6-6-12 6-7 7-11-1-9 2-13 9-1 13-3 6-5 12-5z" fill="url(#wx)"/><circle cx="50" cy="50" r="30" fill="none" stroke="#8a5d1e" stroke-width="2" opacity=".7"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff0c0" stroke-width="1" opacity=".5"/><g stroke="#7a5017" stroke-width="2.6" stroke-linecap="round"><path d="M50 30v40M32.7 40l34.6 20M32.7 60l34.6-20"/><path d="M50 30l-4 4M50 30l4 4M50 70l-4-4M50 70l4-4M32.7 40l1.5 5.4M32.7 40l5.4-1.5M67.3 60l-1.5-5.4M67.3 60l-5.4 1.5M32.7 60l5.4 1.5M32.7 60l1.5-5.4M67.3 40l-5.4-1.5M67.3 40l-1.5 5.4"/></g><g stroke="#ffeab0" stroke-width="1" stroke-linecap="round" opacity=".6"><path d="M49 31v38M32 41l34 19"/></g></svg></div>
+      <svg class="bow" viewBox="0 0 160 130" aria-hidden="true"><defs><linearGradient id="rbn" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff0c0"/><stop offset=".4" stop-color="#d9a94e"/><stop offset=".7" stop-color="#f3d38c"/><stop offset="1" stop-color="#9a6a24"/></linearGradient></defs><g transform="translate(18 14)"><path d="M38 40C10 10-12 26 6 46c10 10 26 4 32-6z" fill="url(#rbn)"/><path d="M42 40C62 6 96 14 84 40c-6 14-30 10-42 0z" fill="url(#rbn)"/><path d="M38 44L8 96l14-3 6 12 18-58z" fill="#c8973f"/><path d="M44 44l36 46-15 0-4 12-21-56z" fill="#e2b45f"/><ellipse cx="40" cy="42" rx="9" ry="8" fill="#e8bd66"/><circle cx="64" cy="-2" r="6" fill="#c8202f"/><circle cx="74" cy="4" r="6" fill="#d8303e"/><circle cx="70" cy="-8" r="5" fill="#f4f1ea"/><path d="M60-6c-10-10-30-12-44-4M78 0c10-14 26-16 36-10" fill="none" stroke="#1d5a3c" stroke-width="5" stroke-linecap="round"/></g></svg>
     </div>
   </div>
+  <p class="envtext">Для тебя особенное приглашение…</p>
   <button class="openbtn" id="open">Открыть приглашение ✨</button>
 </section>
 
 <style>
-.inv{position:relative;z-index:1;opacity:0;visibility:hidden;transition:opacity 1.2s ease .2s}
+.inv{position:relative;z-index:1;opacity:0;visibility:hidden;transition:opacity 1.2s ease .2s;padding:0 0 max(90px,env(safe-area-inset-bottom))}
 body.opened .inv{opacity:1;visibility:visible}
-.band{padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
-.wrap{max-width:560px;margin:0 auto}
-.garland{position:relative;height:84px;overflow:hidden}
+.garland{position:relative;height:70px;overflow:hidden}
 .garland svg{position:absolute;left:50%;top:0;translate:-50% 0;width:max(100%,620px);height:84px}
 .bulb{animation:tw 2.6s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
-.hero{position:relative;text-align:center;padding:4px 0 26px}
-.hero .branch{width:min(40vw,220px);top:-60px}
-.hero .b-tl{left:-26px}.hero .b-tr{right:-26px}
-.date{font:600 14px Manrope,sans-serif;color:var(--gold2);opacity:.9}
-.name{position:relative;isolation:isolate;margin:6px 0 0;font:italic 500 clamp(74px,22vw,128px)/1.05 "Playfair Display",Georgia,serif;letter-spacing:-.01em}
-.name span{background:linear-gradient(176deg,#fff8e4 0%,#f6dca0 30%,#d4a04c 54%,#f4d58e 72%,#b07c33 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .1em}
-.name::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:#4f3410;text-shadow:0 1px 0 #9a6c2c,0 2px 0 #87601f,0 3px 0 #74521a,0 4px 0 #624414,0 5px 1px #4f360f,0 12px 22px rgba(0,0,0,.55),0 0 50px rgba(220,182,107,.3)}
-.name::after{content:attr(data-t);position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6.5s 2s ease-in-out infinite}
-@keyframes sheen{0%{background-position:110% 0}50%,100%{background-position:-10% 0}}
-.sub{font:italic 500 clamp(21px,5.6vw,26px)/1.3 "Cormorant Garamond",Georgia,serif;color:var(--champ)}
-.orn{display:block;margin:16px auto 0;width:min(260px,70vw);height:18px}
-.rise>*{opacity:0;transform:translateY(22px)}
-body.opened .rise>*{animation:up 1s cubic-bezier(.2,.75,.25,1) forwards}
-body.opened .rise>:nth-child(2){animation-delay:.15s}body.opened .rise>:nth-child(3){animation-delay:.3s}body.opened .rise>:nth-child(4){animation-delay:.45s}body.opened .rise>:nth-child(5){animation-delay:.6s}
-@keyframes up{to{opacity:1;transform:none}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.4}}
+.wrapc{position:relative;max-width:500px;margin:0 auto;padding:0 14px}
+.card{position:relative;padding:34px clamp(20px,6vw,34px) 28px;border-radius:10px;text-align:center;color:var(--brown);background:radial-gradient(120% 60% at 50% 0%,#fffaf0,transparent 70%),linear-gradient(180deg,#fdf5e3,#f4e3c0 70%,#efd9ae);box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 60px rgba(255,190,90,.25),inset 0 0 0 8px rgba(253,245,227,.9),inset 0 0 0 9px rgba(185,140,60,.6),inset 0 0 0 12px rgba(253,245,227,.9),inset 0 0 0 13px rgba(185,140,60,.35);transform-style:preserve-3d}
+body.opened .card{animation:card3d 1.3s cubic-bezier(.18,.85,.25,1) .1s both}
+@keyframes card3d{from{opacity:0;transform:perspective(1000px) rotateX(32deg) translateY(90px) translateZ(-120px) scale(.86)}to{opacity:1;transform:none}}
+.card.live{animation:none!important;transform:perspective(1100px) rotateX(var(--cx,0deg)) rotateY(var(--cy,0deg));transition:transform .25s ease-out}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.22) 50%,transparent 62%) var(--gx,50%) 0/260% 100% no-repeat}
+.flake{position:absolute;width:30px;height:30px;top:18px;opacity:.75}
+.flake.l{left:18px}.flake.r{right:18px}
+.card h2{padding:0 18px;font:400 clamp(38px,10.5vw,54px)/1.1 "Marck Script",cursive;color:#2e2010}
+.div{display:block;width:min(230px,64%);height:16px;margin:8px auto 4px}
+.ltext p{font:italic 500 clamp(18px,4.9vw,20px)/1.45 "Cormorant Garamond",Georgia,serif;color:#3b2a14;margin-top:10px}
+.hl{display:inline-block;margin:14px -6px 0;padding:6px 18px;font:400 clamp(20px,5.6vw,25px)/1.25 "Marck Script",cursive;color:#3b2310;background:linear-gradient(90deg,rgba(225,175,80,0) 0%,rgba(228,182,92,.85) 8%,rgba(240,200,120,.9) 50%,rgba(228,182,92,.85) 92%,rgba(225,175,80,0) 100%);transform:rotate(-1.2deg);border-radius:4px}
+.sig{margin-top:14px;font:400 clamp(26px,7vw,32px)/1.1 "Marck Script",cursive;color:#3b2a14}
+.sig b{display:block;font-weight:400;font-size:1.25em}
+.details{margin-top:6px;display:grid;gap:10px;justify-items:center}
+.drow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;font:500 clamp(18px,5vw,21px)/1.3 "Cormorant Garamond",Georgia,serif;font-weight:600;color:#2e2010}
+.drow svg{width:24px;height:24px;flex:none}
+.drow i{width:1px;height:22px;background:rgba(150,110,40,.5)}
+.drow .g{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.dplace{display:grid;grid-template-columns:24px auto;gap:8px;text-align:left;font:600 clamp(18px,5vw,21px)/1.3 "Cormorant Garamond",Georgia,serif;color:#2e2010}
+.dplace span{display:block;font:500 15px/1.45 Manrope,sans-serif;color:#4a3820}
+.addr{margin-top:2px;padding:0;min-height:30px;border:0;background:none;color:#8a5a14;font:600 14px Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 14px;border-radius:999px;font:600 clamp(16px,4.5vw,19px)/1.15 "Cormorant Garamond",Georgia,serif;font-weight:700;text-decoration:none;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #6b4a1f;outline-offset:3px}
+.btn.yes{border:1px solid rgba(255,230,170,.7);background:linear-gradient(180deg,#b5813a,#7c521c);color:#fff4dc;box-shadow:0 8px 18px rgba(90,55,10,.35),inset 0 1px 0 rgba(255,240,200,.5)}
+.btn.no{border:1px solid rgba(185,140,60,.6);background:linear-gradient(180deg,#fffaf0,#f1e0bb);color:#3b2a14;box-shadow:0 6px 14px rgba(90,55,10,.18)}
+.btn.done{box-shadow:0 0 0 3px rgba(217,169,78,.6),0 8px 18px rgba(90,55,10,.35)}
+.btn.go{width:auto;margin:12px auto 0;padding:0 26px;min-height:48px;border:1px solid rgba(185,140,60,.6);background:linear-gradient(180deg,#fffaf0,#f1e0bb);color:#3b2a14;font-size:18px}
+.beat{animation:beat .6s ease}@keyframes beat{30%{transform:scale(1.07)}60%{transform:scale(.97)}}
+.sway{animation:sway .9s ease}@keyframes sway{25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.rform{margin-top:16px;display:grid;gap:8px;text-align:left;animation:up .6s both}
+.rform[hidden]{display:none}
+.rq{text-align:center;font:400 26px/1.2 "Marck Script",cursive;color:#3b2a14}
+.rform label{font:600 15px Manrope,sans-serif;color:#3b2a14;margin-top:4px}
+.rform label small{font-weight:500;color:#7a6440}
+.rform input{width:100%;min-height:54px;padding:0 16px;border-radius:14px;border:1px solid rgba(160,115,45,.55);background:#fffaf0;color:#2e2010;font:500 18px Manrope,sans-serif}
+.rform input:focus{outline:2px solid #b5813a;outline-offset:1px}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 2px;font:600 15px Manrope,sans-serif;color:#3b2a14}
+.cnt[hidden]{display:none}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(160,115,45,.55);background:#fffaf0;color:#7c521c;font:500 26px/1 Manrope,sans-serif}
+.step b{min-width:34px;text-align:center;font:600 30px/1 "Cormorant Garamond",Georgia,serif;color:#7c521c}
+.err{min-height:18px;color:#a3261f;font-size:14px;text-align:center}
+.rform .btn.yes{width:100%}
+.alt{display:block;margin:4px auto 0;min-height:44px;padding:0 8px;border:0;background:none;color:#7a6440;font:500 15px Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px;text-align:center;line-height:44px}
+.alt[hidden]{display:none}
+.answer{display:none;margin-top:14px}
+.answer.show{display:block;animation:up .7s both}
+.answer p{font:400 24px/1.3 "Marck Script",cursive;color:#3b2a14}
+.rise>*{opacity:0;transform:translateY(16px)}
+body.opened .rise>*{animation:upin .9s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes upin{to{opacity:1;transform:none}}
+body.opened .rise>:nth-child(n+3){animation-delay:.25s}body.opened .rise>:nth-child(n+5){animation-delay:.45s}body.opened .rise>:nth-child(n+7){animation-delay:.65s}body.opened .rise>:nth-child(n+9){animation-delay:.85s}
 </style>
 <main class="inv" id="inv">
 <div class="garland" aria-hidden="true"><svg id="garland" viewBox="0 0 620 84" preserveAspectRatio="xMidYMin slice"></svg></div>
-<section class="band hero">
-  <div class="hangs" id="hangs" aria-hidden="true"></div>
-  <svg class="branch b-tl" data-branch viewBox="0 0 260 200" aria-hidden="true"></svg>
-  <svg class="branch b-tr" data-branch viewBox="0 0 260 200" aria-hidden="true"></svg>
-  <div class="wrap rise">
-    <p class="date">31 декабря · 15:30</p>
-    <h1 class="name" data-t="Ирина"><span>Ирина</span></h1>
-    <p class="sub">приглашает на свой День рождения</p>
-    <svg class="orn" viewBox="0 0 260 18" aria-hidden="true"><defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#dcb66b" stop-opacity="0"/><stop offset=".5" stop-color="#f3d99c"/><stop offset="1" stop-color="#dcb66b" stop-opacity="0"/></linearGradient></defs><path d="M0 9H108M152 9H260" stroke="url(#og)"/><path d="M130 1L132.6 6.4 138 9 132.6 11.6 130 17 127.4 11.6 122 9 127.4 6.4Z" fill="#f3d99c"/><circle cx="115" cy="9" r="1.6" fill="#dcb66b"/><circle cx="145" cy="9" r="1.6" fill="#dcb66b"/></svg>
-  </div>
-</section>
-
-<style>
-.paper{position:relative;margin:8px auto 0;max-width:560px;padding:clamp(30px,8vw,46px) clamp(24px,7vw,44px) clamp(28px,7vw,40px);border-radius:14px;background:linear-gradient(180deg,#fbf5e7,#f1e3c4);color:#1d3d2e;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 10px #fbf5e7,inset 0 0 0 11px rgba(185,140,60,.6),inset 0 0 0 14px #fbf5e7,inset 0 0 0 15px rgba(185,140,60,.35)}
-.paper::before,.paper::after{content:"";position:absolute;width:44px;height:44px;border:1px solid rgba(185,140,60,.7);border-radius:50%;top:-10px;left:-10px;clip-path:inset(50% 0 0 50%)}
-.paper::after{left:auto;right:-10px;clip-path:inset(50% 50% 0 0)}
-.paper h2{font:italic 500 clamp(28px,7.6vw,34px)/1.15 "Playfair Display",Georgia,serif;color:#7d5a1f;text-align:center}
-.paper p{font:500 clamp(19px,5vw,21px)/1.55 "Cormorant Garamond",Georgia,serif;margin-top:16px}
-.paper .sig{margin-top:24px;text-align:right;font:500 17px Manrope,sans-serif;color:#5d7466}
-.paper .sig b{display:block;font:400 clamp(38px,10vw,48px)/1.1 "Marck Script",cursive;color:#9a6e26;margin-top:2px}
-</style>
-<section class="band">
-  <article class="paper rise" id="letter">
-    <svg class="bow" viewBox="0 0 120 70" aria-hidden="true"><defs><linearGradient id="rb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e2384a"/><stop offset="1" stop-color="#7d0d1c"/></linearGradient></defs><path d="M60 30C44 8 18 4 16 18c-2 13 22 18 44 12z" fill="url(#rb)"/><path d="M60 30C76 8 102 4 104 18c2 13-22 18-44 12z" fill="url(#rb)"/><path d="M56 32L38 66l12-4 6 8 6-36z" fill="#9e1426"/><path d="M64 32l18 34-12-4-6 8-6-36z" fill="#b51a2e"/><ellipse cx="60" cy="30" rx="9" ry="8" fill="#c8202f"/><path d="M26 16c6-4 18-2 26 8" fill="none" stroke="#ff8a95" stroke-width="2" opacity=".6"/><path d="M94 16c-6-4-18-2-26 8" fill="none" stroke="#ff8a95" stroke-width="2" opacity=".6"/></svg>
+<div class="wrapc">
+  <article class="card" id="card">
+    <svg class="flake l" viewBox="0 0 44 44" aria-hidden="true"><g stroke="#c9963f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M22 3v38M5.5 12.5l33 19M5.5 31.5l33-19"/><path d="M22 3l-4 4M22 3l4 4M22 41l-4-4M22 41l4-4M22 11l-3 3M22 11l3 3M22 33l-3-3M22 33l3-3"/></g></svg>
+    <svg class="flake r" viewBox="0 0 44 44" aria-hidden="true"><g stroke="#c9963f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M22 3v38M5.5 12.5l33 19M5.5 31.5l33-19"/><path d="M22 3l-4 4M22 3l4 4M22 41l-4-4M22 41l4-4M22 11l-3 3M22 11l3 3M22 33l-3-3M22 33l3-3"/></g></svg>
+    <div class="rise">
     <h2>Дорогие друзья!</h2>
-    <p>В этот волшебный день, когда весь мир готовится встречать Новый год, я хочу разделить с вами ещё один особенный праздник — мой День рождения!</p>
-    <p>Приглашаю вас провести этот день в атмосфере радости, тепла, улыбок и незабываемых моментов.</p>
-    <p>Буду счастлива видеть каждого из вас! ❤️</p>
-    <p class="sig">С любовью,<b>Ирина</b></p>
+    <svg class="div" viewBox="0 0 230 16" aria-hidden="true"><path d="M0 8H95M135 8H230" stroke="#b5813a" stroke-width="1"/><path d="M95 8l-6-3v6zM135 8l6-3v6z" fill="#b5813a"/><path d="M115 14c-5-3.5-8-6-8-9 0-2 1.6-3.4 3.4-3.4 2 0 3.5 1.4 4.6 3 1.1-1.6 2.6-3 4.6-3 1.8 0 3.4 1.4 3.4 3.4 0 3-3 5.5-8 9z" fill="none" stroke="#9a6a24" stroke-width="1.2"/></svg>
+    <div class="ltext">
+      <p>В этот волшебный день, когда весь мир готовится встречать Новый год, я хочу разделить с вами ещё один особенный праздник — мой День рождения!</p>
+      <p>Приглашаю вас провести этот день в атмосфере радости, тепла, улыбок и незабываемых моментов.</p>
+    </div>
+    <p class="hl">Буду счастлива видеть каждого из вас! ❤️</p>
+    <p class="sig">С любовью,<b>Ирина ♡</b></p>
+    <svg class="div" viewBox="0 0 230 16" aria-hidden="true"><path d="M10 8H220" stroke="#b5813a" stroke-width="1" opacity=".6"/><path d="M115 2l2 6-2 6-2-6z" fill="#b5813a"/></svg>
+    <div class="details">
+      <p class="drow"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#2e2010" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2zM4 16c1.5 1 2.5 1 4 0s2.5-1 4 0 2.5 1 4 0 2.5-1 4 0M8 12V9M12 12V9M16 12V9"/><path d="M8 6.5c0-.8.6-1.2.6-2M12 6.5c0-.8.6-1.2.6-2M16 6.5c0-.8.6-1.2.6-2"/></g></svg>День рождения Ирины</p>
+      <p class="drow"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#2e2010" stroke-width="1.5" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/></g></svg>31 декабря</span><i></i><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#2e2010" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>Начало в 15:30</span></p>
+      <div class="dplace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z" fill="#2e2010"/><circle cx="12" cy="10" r="2.6" fill="#f6e7c6"/></svg><p>Lindiki<span>Amālijas iela 12, Salaspils, Salaspils pilsēta, Salaspils novads, LV-2118</span><button class="addr" id="nav2">Открыть на карте</button></p></div>
+    </div>
+    <div class="btns">
+      <button class="btn yes" id="yes">Я приду ❤️</button>
+      <button class="btn no" id="no">К сожалению, не смогу</button>
+    </div>
+    <button class="btn go" id="nav" aria-haspopup="dialog">Как добраться 📍</button>
+    </div>
+    <form class="rform" id="rform" hidden>
+      <p class="rq" id="rq">Как к вам обращаться?</p>
+      <label for="gname">Ваше имя</label>
+      <input id="gname" autocomplete="name" maxlength="80" placeholder="Например, тётя Галя" required>
+      <label for="gphone">Телефон <small>— если помните, можно не писать</small></label>
+      <input id="gphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+371 …">
+      <div class="cnt" id="cntrow"><span>Сколько вас будет?</span><div class="step"><button type="button" id="minus" aria-label="Меньше">−</button><b id="cnt" aria-live="polite">1</b><button type="button" id="plus" aria-label="Больше">+</button></div></div>
+      <p class="err" id="err" aria-live="polite"></p>
+      <button class="btn yes" type="submit" id="send">Отправить ответ</button>
+      <a class="alt" id="wa" href="#" target="_blank" rel="noopener">или ответить через WhatsApp</a>
+    </form>
+    <div class="answer" id="answer" aria-live="polite"><p id="atext"></p><button class="alt" id="change" type="button">Изменить ответ</button></div>
+    <div class="answer" id="answer" aria-live="polite"><p id="atext"></p><button class="alt" id="change" type="button">Изменить ответ</button></div>
   </article>
-</section>
+  <svg class="deco gift" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gb" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f6d58e"/><stop offset=".5" stop-color="#c99442"/><stop offset="1" stop-color="#8a5d1e"/></linearGradient><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#fff0c0"/><stop offset=".5" stop-color="#e2b45f"/><stop offset="1" stop-color="#a87428"/></linearGradient></defs><rect x="14" y="52" width="92" height="62" rx="3" fill="url(#gb)"/><rect x="8" y="40" width="104" height="18" rx="3" fill="#e9bf6c"/><rect x="52" y="40" width="16" height="74" fill="url(#gr)"/><path d="M60 40C40 14 18 22 28 36c6 8 22 6 32 4zM60 40C80 14 102 22 92 36c-6 8-22 6-32 4z" fill="url(#gr)"/><circle cx="60" cy="40" r="6" fill="#d8a94e"/></svg>
+  <svg class="deco lantern" viewBox="0 0 90 160" aria-hidden="true"><defs><radialGradient id="lg" cx="50%" cy="62%" r="60%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffc35a"/><stop offset="1" stop-color="#a8611a" stop-opacity=".9"/></radialGradient><radialGradient id="halo"><stop offset="0" stop-color="#ffcf70" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/></radialGradient></defs><circle cx="45" cy="98" r="60" fill="url(#halo)" class="flick"/><circle cx="45" cy="8" r="6" fill="none" stroke="#2b2218" stroke-width="3"/><path d="M20 40L45 16 70 40z" fill="#2b2218"/><path d="M18 40Q45 30 72 40l-4 4H22z" fill="#f4f1ea"/><rect x="18" y="42" width="54" height="6" rx="2" fill="#3a2e20"/><rect x="22" y="48" width="46" height="80" fill="url(#lg)"/><path d="M22 48h46v80H22zM45 48v80M22 88h46" fill="none" stroke="#2b2218" stroke-width="3"/><rect x="38" y="100" width="14" height="24" rx="2" fill="#fff6e0"/><path d="M45 88c-4 5-4 9 0 12 4-3 4-7 0-12z" fill="#fff4c0" class="flick"/><rect x="16" y="128" width="58" height="8" rx="2" fill="#2b2218"/><rect x="12" y="136" width="66" height="6" rx="2" fill="#3a2e20"/><path d="M8 146q37-10 74 0v6H8z" fill="#f4f1ea"/></svg>
+</div>
 
 <style>
-.sec{max-width:560px;margin:34px auto 0}
-.glass{border-radius:22px;background:linear-gradient(180deg,rgba(24,72,52,.72),rgba(10,38,27,.78));border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,240,200,.08);padding:clamp(22px,6vw,30px)}
-.glass h3{font:italic 500 clamp(26px,7vw,32px)/1.15 "Playfair Display",Georgia,serif;color:var(--gold2);text-align:center}
-.info{margin-top:18px}
-.info div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:13px 0;border-top:1px solid rgba(220,182,107,.18)}
-.info div:first-child{border-top:0}
-.info svg{width:44px;height:44px}
-.info b{display:block;font:600 18px/1.3 Manrope,sans-serif;color:var(--ink)}
-.info span{display:block;color:var(--soft);font-size:15px;line-height:1.45}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:0 20px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.04);transition:transform .2s,background .3s}
-.btn:active{transform:scale(.97)}
-.btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.btn.gold{border:0;background:linear-gradient(180deg,#f6dea4,#d3a552);color:#1a3a2a;box-shadow:0 10px 26px rgba(220,182,107,.3),inset 0 1px 0 rgba(255,255,255,.6)}
-.mapbtn{margin-top:18px}
-.addr{margin-top:6px;padding:0;min-height:32px;border:0;background:none;color:var(--gold2);font:600 15px Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.deco{position:absolute;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));z-index:2}
+.gift{width:min(26vw,120px);left:-6px;bottom:-34px}
+.lantern{width:min(18vw,86px);right:2px;bottom:-30px}
+.flick{animation:flick 2.2s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes flick{0%,100%{opacity:1}30%{opacity:.82}55%{opacity:.95}75%{opacity:.78}}
+.plaque{position:relative;max-width:440px;width:calc(100% - 40px);margin:54px auto 0;padding:16px 50px 14px;border-radius:16px;text-align:center;background:radial-gradient(100% 120% at 50% 0%,#1a4a35,#0b2a1d);box-shadow:0 20px 40px rgba(0,0,0,.5),inset 0 0 0 2px #d9a94e,inset 0 0 0 5px #0f3526,inset 0 0 0 6px rgba(243,211,140,.6)}
+.plaque::before,.plaque::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;background:#0b2a1d;border:2px solid #d9a94e;transform:rotate(45deg)}
+.plaque::before{left:-11px}.plaque::after{right:-11px}
+.plaque svg.pf{position:absolute;top:50%;width:26px;height:26px;margin-top:-13px}
+.plaque svg.pf.l{left:16px}.plaque svg.pf.r{right:16px}
+.plaque h3{font:500 19px "Cormorant Garamond",Georgia,serif;font-weight:600;color:#f6e3bd}
+.cd{display:flex;justify-content:center;align-items:flex-start;gap:4px;margin-top:4px}
+.cd div{min-width:52px}
+.cd b{display:block;font:500 clamp(34px,9.5vw,44px)/1 "Playfair Display",Georgia,serif;color:#f3d38c;text-shadow:0 2px 0 rgba(0,0,0,.4);font-variant-numeric:lining-nums tabular-nums}
+.cd span{display:block;font:500 13px Manrope,sans-serif;color:#e8d3a8;margin-top:2px}
+.cd em{font:500 clamp(28px,8vw,36px)/1 "Playfair Display",Georgia,serif;color:#d9a94e;font-style:normal;padding-top:2px}
+.cdone{font:italic 500 26px "Playfair Display",Georgia,serif;color:#f3d38c}
+.final{max-width:440px;margin:34px auto 0;padding:0 20px;text-align:center}
+.final p{font:400 clamp(26px,7vw,32px)/1.25 "Marck Script",cursive;color:#fff0cf;text-shadow:0 2px 12px rgba(0,0,0,.7),0 0 24px rgba(255,190,90,.35)}
+.final small{display:block;margin-top:12px;color:#f1dfbf;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.mus{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:45;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,230,170,.7);background:radial-gradient(circle at 35% 30%,#4a3517,#1f160a);box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 18px rgba(255,190,90,.35);display:none;place-items:center;color:#f3d38c}
+body.opened .mus{display:grid}
+.mus svg{width:24px;height:24px}
+.mus:not(.on)::after{content:"";position:absolute;width:30px;height:2px;background:currentColor;transform:rotate(-45deg)}
+.mus.on svg{animation:noteb 1.2s ease-in-out infinite}
+@keyframes noteb{50%{transform:translateY(-3px) rotate(-6deg)}}
+.mus:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+<div class="plaque" id="plaque">
+  <svg class="pf l" viewBox="0 0 44 44" aria-hidden="true"><g stroke="#d9a94e" stroke-width="2" stroke-linecap="round" fill="none"><path d="M22 4v36M6.4 13l31.2 18M6.4 31l31.2-18"/><path d="M22 4l-4 4M22 4l4 4M22 40l-4-4M22 40l4-4"/></g></svg>
+  <svg class="pf r" viewBox="0 0 44 44" aria-hidden="true"><g stroke="#d9a94e" stroke-width="2" stroke-linecap="round" fill="none"><path d="M22 4v36M6.4 13l31.2 18M6.4 31l31.2-18"/><path d="M22 4l-4 4M22 4l4 4M22 40l-4-4M22 40l4-4"/></g></svg>
+  <h3>До праздника осталось:</h3>
+  <div class="cd" id="cd"></div>
+</div>
+<section class="final" id="final">
+  <p>С нетерпением жду встречи!<br>Давайте вместе создадим незабываемые воспоминания! 🥂✨</p>
+  <small>Ирина · 31 декабря · 15:30 · Lindiki, Salaspils</small>
+</section>
+</main>
+<button class="mus" id="mus" aria-label="Включить или выключить музыку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></svg></button>
+
+<style>
 .sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(3,14,9,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .sheet.show{display:flex;animation:fade .3s both}
 @keyframes fade{from{opacity:0}}
@@ -174,180 +263,9 @@ body.opened .rise>:nth-child(2){animation-delay:.15s}body.opened .rise>:nth-chil
 .app em{font-style:normal;font-size:12px;font-weight:700;color:#1a3a2a;background:var(--gold2);border-radius:999px;padding:3px 8px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .row2 .btn{min-height:50px;font-size:15px;padding:0 10px;white-space:nowrap}
-</style>
-<svg class="fir" data-fir viewBox="0 0 400 96" aria-hidden="true"></svg>
-<section class="band">
-  <div class="sec ticket">
-    <svg class="sprig" data-sprig style="left:-26px;top:-30px" viewBox="0 0 260 200" aria-hidden="true"></svg>
-    <div class="tk-top">
-      <p class="tk-kick">Билет на праздник</p>
-      <p class="tk-date">31<span>.</span>12</p>
-      <p class="tk-day">четверг · канун Нового года</p>
-      <div class="tk-grid">
-        <div><span>Начало</span><b>15:30</b></div>
-        <div><span>Гость</span><b>Ты ✨</b></div>
-      </div>
-      <div class="tk-place"><span>Место</span><b>Lindiki</b><em>Amālijas iela 12, Salaspils, Salaspils pilsēta, Salaspils novads, LV-2118</em><button class="addr" id="nav2">Открыть на карте</button></div>
-      <div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="sc" d="M50 50m-34 0a34 34 0 1 1 68 0a34 34 0 1 1-68 0"/></defs><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1"/><text font-family="Manrope,sans-serif" font-size="10.5" font-weight="700" fill="currentColor" letter-spacing="1.5"><textPath href="#sc">ДЕНЬ РОЖДЕНИЯ · ИРИНА ·</textPath></text><text x="50" y="58" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="26" fill="currentColor">И</text></svg></div>
-    </div>
-    <div class="tk-cut" aria-hidden="true"></div>
-    <div class="tk-stub"><button class="btn tk-go" id="nav" aria-haspopup="dialog">Как добраться 📍</button></div>
-  </div>
-</section>
-
-<style>
-.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
-.cd div{position:relative;padding:16px 4px 12px;border-radius:16px;text-align:center;background:linear-gradient(180deg,rgba(248,239,220,.1),rgba(248,239,220,.03));border:1px solid rgba(220,182,107,.3)}
-.cd b{display:block;font:500 clamp(34px,9.5vw,46px)/1 "Cormorant Garamond",Georgia,serif;color:var(--gold2);font-variant-numeric:lining-nums tabular-nums}
-.cd span{font-size:13px;color:var(--soft)}
-.cdone{margin-top:18px;text-align:center;font:italic 500 26px "Playfair Display",Georgia,serif;color:var(--gold2)}
-.cnote{text-align:center;color:var(--soft);margin-top:8px;font-size:15px}
-</style>
-<svg class="fir" data-fir viewBox="0 0 400 96" aria-hidden="true"></svg>
-<section class="band">
-  <div class="sec flip">
-    <h3>До праздника осталось</h3>
-    <div class="cd" id="cd"></div>
-  </div>
-</section>
-
-<style>
-.rsvp{display:grid;gap:12px;margin-top:20px}
-.btn.yes.done{background:linear-gradient(180deg,#f9e6b8,#e2b765)}
-.btn.no.done{background:rgba(255,255,255,.1)}
-.answer{margin-top:16px;text-align:center;display:none}
-.answer.show{display:block;animation:up .7s both}
-.answer p{font:italic 500 22px/1.35 "Cormorant Garamond",Georgia,serif;color:var(--champ)}
-.answer .btn{margin-top:12px}
-.rform{margin-top:18px;display:grid;gap:8px;animation:up .6s both}
-.rform[hidden]{display:none}
-.rq{text-align:center;font:italic 500 22px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--champ);margin-bottom:4px}
-.rform label{font:600 15px Manrope,sans-serif;color:var(--ink);margin-top:6px}
-.rform label small{font-weight:500;color:var(--soft)}
-.rform input{width:100%;min-height:54px;padding:0 16px;border-radius:14px;border:1px solid rgba(220,182,107,.45);background:rgba(248,239,220,.08);color:var(--ink);font:500 18px Manrope,sans-serif}
-.rform input::placeholder{color:rgba(205,216,207,.55)}
-.rform input:focus{outline:2px solid var(--gold2);outline-offset:1px}
-.cnt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 4px;font:600 15px Manrope,sans-serif}
-.step{display:flex;align-items:center;gap:6px}
-.step button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(220,182,107,.5);background:rgba(255,255,255,.05);color:var(--gold2);font:500 26px/1 Manrope,sans-serif}
-.step b{min-width:34px;text-align:center;font:500 30px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold2)}
-.cnt[hidden]{display:none}
-.err{min-height:20px;color:#ffb4a8;font-size:14px;text-align:center}
-.alt[hidden]{display:none}
-.alt{display:block;margin:6px auto 0;min-height:44px;padding:0 8px;border:0;background:none;color:var(--soft);font:500 15px Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px;text-align:center;line-height:44px}
-.beat{animation:beat .6s ease}
-@keyframes beat{30%{transform:scale(1.07)}60%{transform:scale(.97)}}
-.sway{animation:sway .9s ease}
-@keyframes sway{25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
-.extra{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.extra .btn{font-size:15px;padding:0 10px;white-space:nowrap}
 .copied{text-align:center;color:var(--gold2);font-size:14px;margin-top:8px;min-height:22px}
+.panel{background:linear-gradient(180deg,#3a2a14,#1f160a)!important}
 </style>
-<svg class="fir" data-fir viewBox="0 0 400 96" aria-hidden="true"></svg>
-<section class="band">
-  <div class="sec glass" style="position:relative">
-    <svg class="sprig" data-sprig style="right:-26px;top:-34px;transform:scaleX(-1)" viewBox="0 0 260 200" aria-hidden="true"></svg>
-    <h3>Ты придёшь?</h3>
-    <p class="cnote">Ответ поможет Ирине всё подготовить</p>
-    <div class="rsvp">
-      <button class="btn gold yes" id="yes">Я приду ❤️</button>
-      <button class="btn no" id="no">К сожалению, не смогу</button>
-    </div>
-    <form class="rform" id="rform" hidden>
-      <p class="rq" id="rq">Как к вам обращаться?</p>
-      <label for="gname">Ваше имя</label>
-      <input id="gname" autocomplete="name" maxlength="80" placeholder="Например, тётя Галя" required>
-      <label for="gphone">Телефон <small>— если помните, можно не писать</small></label>
-      <input id="gphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+371 …">
-      <div class="cnt" id="cntrow"><span>Сколько вас будет?</span><div class="step"><button type="button" id="minus" aria-label="Меньше">−</button><b id="cnt" aria-live="polite">1</b><button type="button" id="plus" aria-label="Больше">+</button></div></div>
-      <p class="err" id="err" aria-live="polite"></p>
-      <button class="btn gold" type="submit" id="send">Отправить ответ</button>
-      <a class="alt" id="wa" href="#" target="_blank" rel="noopener">или ответить через WhatsApp</a>
-    </form>
-    <div class="answer" id="answer" aria-live="polite"><p id="atext"></p><button class="alt" id="change" type="button">Изменить ответ</button></div>
-  </div>
-</section>
-
-<style>
-.final{position:relative;min-height:88svh;display:grid;place-items:center;text-align:center;padding:60px 20px max(80px,env(safe-area-inset-bottom))}
-.final .branch{width:min(44vw,240px);bottom:0;top:auto}
-.final .b-bl{left:-22px}.final .b-br{right:-22px}
-.final h2{font:italic 500 clamp(40px,11vw,62px)/1.1 "Playfair Display",Georgia,serif;background:linear-gradient(176deg,#fff8e4,#f3d38c 50%,#c08a3a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(80,52,16,.9)) drop-shadow(0 12px 20px rgba(0,0,0,.45))}
-.final p{margin-top:18px;font:italic 500 clamp(22px,6vw,28px)/1.4 "Cormorant Garamond",Georgia,serif;color:var(--champ)}
-.final small{display:block;margin-top:34px;color:var(--soft);font-size:14px}
-</style>
-<section class="final" id="final">
-  <svg class="branch b-bl" data-branch viewBox="0 0 260 200" aria-hidden="true"></svg>
-  <svg class="branch b-br" data-branch viewBox="0 0 260 200" aria-hidden="true"></svg>
-  <div>
-    <h2>С нетерпением жду встречи!</h2>
-    <p>Давайте вместе создадим незабываемые воспоминания! 🥂✨</p>
-    <small>Ирина · 31 декабря · 15:30 · Lindiki, Salaspils</small>
-  </div>
-</section>
-<style>
-body{background:radial-gradient(90% 50% at 50% 0%,#174a33,transparent 60%),radial-gradient(80% 40% at 50% 100%,rgba(220,182,107,.14),transparent 70%),linear-gradient(180deg,#0b2a1d,#06180f);background-attachment:fixed}
-.paper{margin-top:40px;border-top:6px solid #b51a2e}
-.paper::before,.paper::after{display:none}
-.bow{position:absolute;left:50%;top:-40px;width:110px;height:64px;translate:-50% 0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
-.paper h2{color:#9e1426}
-.paper .sig b{color:#9e1426}
-.btn.no{border-color:rgba(220,182,107,.45)}
-.ticket{position:relative;color:#173a2a;filter:drop-shadow(0 22px 34px rgba(0,0,0,.45))}
-.tk-top,.tk-stub{background:linear-gradient(170deg,#fffaf0 0%,#f6e9cc 60%,#efdcb2 100%)}
-.tk-top{position:relative;overflow:hidden;border-radius:22px 22px 0 0;padding:22px 22px 18px;text-align:center;-webkit-mask:radial-gradient(circle 14px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 14px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}
-.tk-top::before{content:"";position:absolute;inset:8px 8px 0;border:1px solid rgba(176,130,50,.55);border-bottom:0;border-radius:16px 16px 0 0;pointer-events:none}
-.tk-kick{font:600 13px Manrope,sans-serif;color:#9a7330}
-.tk-date{margin-top:2px;font:500 clamp(64px,19vw,92px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.02em;background:linear-gradient(180deg,#1d5a3e,#0c2f20);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tk-date span{color:#c9963f;-webkit-text-fill-color:#c9963f}
-.tk-day{font:italic 500 19px "Cormorant Garamond",Georgia,serif;color:#5d4a2a}
-.tk-grid{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 0;border-top:1px dashed rgba(150,110,40,.45);border-bottom:1px dashed rgba(150,110,40,.45)}
-.tk-grid div{padding:10px 4px}.tk-grid div+div{border-left:1px dashed rgba(150,110,40,.45)}
-.tk-grid span,.tk-place span{display:block;font:600 12.5px Manrope,sans-serif;color:#9a7330}
-.tk-grid b{display:block;font:500 28px/1.1 "Playfair Display",Georgia,serif;color:#0f3a28}
-.tk-place{margin-top:12px}
-.tk-place b{display:block;font:italic 500 26px/1.15 "Playfair Display",Georgia,serif;color:#0f3a28}
-.tk-place em{display:block;font-style:normal;font:500 14px/1.45 Manrope,sans-serif;color:#4c5a4f;margin-top:2px}
-.tk-place .addr{color:#9a6a20}
-.stamp{position:absolute;right:14px;top:16px;width:72px;height:72px;color:rgba(178,40,50,.75);transform:rotate(-14deg)}
-.stamp svg{width:100%;height:100%}
-.tk-cut{height:0;margin:0 16px;border-top:2px dashed rgba(150,110,40,.5)}
-.tk-stub{border-radius:0 0 22px 22px;padding:14px 18px 18px;-webkit-mask:radial-gradient(circle 14px at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 14px at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat}
-.btn.tk-go{background:linear-gradient(180deg,#1b5a3e,#0e3626);color:#fbe9bd;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
-main{overflow-x:clip}
-.fir{display:block;width:min(600px,108%);height:auto;margin:22px auto -10px;position:relative;left:50%;translate:-50% 0;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
-.hero{position:relative}
-.hangs{position:absolute;inset:-6px 0 auto 0;height:0;pointer-events:none;z-index:2}
-.hang{position:absolute;top:0;transform-origin:50% 0;animation:sway 4.5s ease-in-out infinite}
-.hang svg{display:block;overflow:visible}
-@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-.ticket .sprig,.glass .sprig{position:absolute;width:130px;height:auto;pointer-events:none;z-index:3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
-.flip{text-align:center}
-.flip h3{font:italic 500 clamp(26px,7vw,32px)/1.15 "Playfair Display",Georgia,serif;color:var(--gold2)}
-.flip .cd div{padding:0;border:0;background:none}
-.flip .cd b{position:relative;display:block;padding:14px 0 12px;border-radius:12px;background:linear-gradient(180deg,#1d2a24 0%,#151f1a 49.5%,#0b1310 50.5%,#121c17 100%);box-shadow:0 10px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);font:500 clamp(36px,10vw,48px)/1 "Playfair Display",Georgia,serif;color:#f3d38c;text-shadow:0 2px 0 rgba(0,0,0,.6)}
-.flip .cd b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6);box-shadow:0 1px 0 rgba(255,255,255,.06)}
-.flip .cd span{display:block;margin-top:8px;color:var(--soft)}
-
-.final{background:radial-gradient(70% 50% at 50% 55%,rgba(220,182,107,.16),transparent 70%)}
-
-.date{color:var(--gold2)}
-html{overflow-x:clip}.hero,.final{overflow-x:clip}
-</style>
-</main>
-
-<style>
-.mus{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:45;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(10,38,27,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;place-items:center;color:var(--gold2)}
-body.opened .mus{display:grid}
-.mus:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.eq{display:flex;gap:3px;align-items:flex-end;height:18px}
-.eq i{width:3px;height:6px;border-radius:2px;background:currentColor}
-.mus.on .eq i{animation:eq 1s ease-in-out infinite}
-.mus.on .eq i:nth-child(2){animation-delay:.2s}.mus.on .eq i:nth-child(3){animation-delay:.4s}.mus.on .eq i:nth-child(4){animation-delay:.1s}
-@keyframes eq{50%{height:18px}}
-.mus:not(.on)::after{content:"";position:absolute;width:30px;height:1.5px;background:currentColor;transform:rotate(-45deg)}
-</style>
-<button class="mus" id="mus" aria-label="Включить или выключить музыку"><span class="eq"><i></i><i></i><i></i><i></i></span></button>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
   <div class="panel">
     <h4 id="sh-t">Как добраться</h4>
@@ -364,6 +282,7 @@ body.opened .mus{display:grid}
 <canvas class="layer" id="fx"></canvas>
 
 <script>
+
 {
 /* settings: Irina's WhatsApp number (digits with country code, e.g. 3712xxxxxxx) and the public link of this page */
 const PHONE='37125999483';
@@ -380,7 +299,7 @@ const $=id=>document.getElementById(id);
 /* ---------- fir branches (procedural SVG) ---------- */
 function branchSVG(seed){
   let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;
-  let out='<defs><radialGradient id="bb'+seed+'" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff4d0"/><stop offset=".35" stop-color="#e2bb6c"/><stop offset="1" stop-color="#7c5418"/></radialGradient><radialGradient id="br'+seed+'" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#e9e3d6"/><stop offset="1" stop-color="#8f8a80"/></radialGradient><radialGradient id="bk'+seed+'" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffd0d0"/><stop offset=".3" stop-color="#e0303f"/><stop offset="1" stop-color="#5e0712"/></radialGradient></defs>';
+  let out='<defs><radialGradient id="bb'+seed+'" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff4d0"/><stop offset=".35" stop-color="#e2bb6c"/><stop offset="1" stop-color="#7c5418"/></radialGradient><radialGradient id="br'+seed+'" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#f1dcaa"/><stop offset="1" stop-color="#9a7a3e"/></radialGradient></defs>';
   const stems=[[0,18,250,64,1],[0,60,200,120,.85],[10,0,150,30,.7],[0,110,130,170,.6]];
   const greens=['#0e3a27','#145034','#1c6542','#0b2f20'];
   for(const [x1,y1,x2,y2,k] of stems){
@@ -399,8 +318,8 @@ function branchSVG(seed){
       }
     }
   }
-  const balls=[[150,64,13,'bk'],[92,104,10,'bb'],[205,92,9,'br'],[60,40,8,'bk']];
-  for(const [x,y] of [[118,52],[178,40],[40,92]]){for(let k=0;k<3;k++){const a=k*2.1+r();out+='<circle cx="'+(x+Math.cos(a)*4.5).toFixed(1)+'" cy="'+(y+Math.sin(a)*4.5).toFixed(1)+'" r="3.6" fill="#d1192b"/><circle cx="'+(x+Math.cos(a)*4.5-1.1).toFixed(1)+'" cy="'+(y+Math.sin(a)*4.5-1.2).toFixed(1)+'" r="1" fill="#ffb3b3"/>'}}
+  const balls=[[150,64,13,'bb'],[92,104,10,'br'],[205,92,9,'bb'],[60,40,8,'br']];
+  for(const [x,y] of [[118,52],[178,40],[40,92]]){for(let k=0;k<3;k++){const a=k*2.1+r();out+='<circle cx="'+(x+Math.cos(a)*4.5).toFixed(1)+'" cy="'+(y+Math.sin(a)*4.5).toFixed(1)+'" r="3.6" fill="#c8202f"/><circle cx="'+(x+Math.cos(a)*4.5-1.1).toFixed(1)+'" cy="'+(y+Math.sin(a)*4.5-1.2).toFixed(1)+'" r="1" fill="#ffb3b3"/>'}}
   for(const [x,y,rad,g] of balls){
     out+='<line x1="'+x+'" y1="'+(y-rad-16)+'" x2="'+x+'" y2="'+(y-rad)+'" stroke="#dcb66b" stroke-width=".8"/><rect x="'+(x-3)+'" y="'+(y-rad-3)+'" width="6" height="4" rx="1" fill="#c9a050"/><circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="url(#'+g+seed+')"/><ellipse cx="'+(x-rad*.35)+'" cy="'+(y-rad*.4)+'" rx="'+(rad*.25)+'" ry="'+(rad*.15)+'" fill="#fff" opacity=".7"/>';
   }
@@ -408,45 +327,10 @@ function branchSVG(seed){
 }
 document.querySelectorAll('[data-branch]').forEach((el,i)=>{el.innerHTML=branchSVG(7+i*13)});
 
-
-/* ---------- more Christmas: fir garland dividers, hanging baubles, sprigs ---------- */
-const BALL=[['#fff3cc','#e2b25c','#7c5418'],['#ffd0d0','#e0303f','#5e0712'],['#ffffff','#e6e1d6','#8f8a80'],['#d8f5e4','#2f8f5f','#0d3b25']];
-let uid=0;
-function ballSVG(x,y,r,c,stripe){const id='g'+(uid++);const [a,b,d]=BALL[c%4];
-  let o='<defs><radialGradient id="'+id+'" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="'+a+'"/><stop offset=".38" stop-color="'+b+'"/><stop offset="1" stop-color="'+d+'"/></radialGradient></defs>';
-  o+='<rect x="'+(x-r*.28)+'" y="'+(y-r-r*.32)+'" width="'+(r*.56)+'" height="'+(r*.38)+'" rx="1.2" fill="#caa14f"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+id+')"/>';
-  if(stripe)o+='<path d="M'+(x-r*.96)+' '+(y-r*.12)+'Q'+x+' '+(y+r*.25)+' '+(x+r*.96)+' '+(y-r*.12)+'" fill="none" stroke="#f3d99c" stroke-width="'+(r*.16)+'" opacity=".85"/>';
-  return o+'<ellipse cx="'+(x-r*.36)+'" cy="'+(y-r*.4)+'" rx="'+(r*.24)+'" ry="'+(r*.15)+'" fill="#fff" opacity=".75"/>';}
-function starSVG(x,y,r){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}
-  return '<path d="'+p+'Z" fill="#f3d38c" stroke="#a87a2a" stroke-width="1"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*1.6)+'" fill="#ffe7a8" opacity=".12"/>';}
-function firSVG(seed){
-  let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;
-  const greens=['#0e3a27','#145034','#1c6542','#0b2f20','#21734a'];let o='';
-  const y0=22;
-  o+='<path d="M-20 '+y0+'Q100 '+(y0+12)+' 200 '+y0+'T420 '+y0+'" stroke="#3b2a17" stroke-width="3" fill="none"/>';
-  for(let i=0;i<150;i++){const x=-20+i*2.95,y=y0+Math.sin((x+20)/440*Math.PI*2)*-6;
-    for(let k=0;k<2;k++){const side=k?1:-1,an=(side>0?.45:-.45)*Math.PI+(r()-.5)*.9+(side>0?0:Math.PI*0);const len=10+r()*9;
-      const a2=side>0?Math.PI*.5+(r()-.5)*1.6:-Math.PI*.5+(r()-.5)*1.6;
-      o+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+(x+Math.cos(a2)*len).toFixed(1)+'" y2="'+(y+Math.sin(a2)*len).toFixed(1)+'" stroke="'+greens[Math.floor(r()*5)]+'" stroke-width="2" stroke-linecap="round"/>';}
-    if(r()<.06)o+='<circle cx="'+x.toFixed(1)+'" cy="'+(y+(r()-.5)*16).toFixed(1)+'" r="1.6" fill="#ffe7a8" class="bulb" style="animation-delay:'+(r()*2.6).toFixed(2)+'s"/>';
-  }
-  const spots=[[46,40,9,1,0],[112,56,12,0,1],[170,36,8,2,0],[230,62,13,1,1],[292,42,9,3,0],[350,58,11,0,1]];
-  for(const [x,len,rad,c,st] of spots){o+='<line x1="'+x+'" y1="'+(y0+4)+'" x2="'+x+'" y2="'+(y0+len-rad)+'" stroke="#dcb66b" stroke-width=".8"/>'+ballSVG(x,y0+len,rad,c+seed,st)}
-  o+=starSVG(200,y0+2,9);
-  for(const [x,y] of [[80,26],[260,20],[330,24]])for(let k=0;k<3;k++){const a=k*2.1;o+='<circle cx="'+(x+Math.cos(a)*4).toFixed(1)+'" cy="'+(y+Math.sin(a)*4).toFixed(1)+'" r="3.2" fill="#d1192b"/>'}
-  return o;
-}
-document.querySelectorAll('[data-fir]').forEach((el,i)=>{el.innerHTML=firSVG(11+i*7)});
-document.querySelectorAll('[data-sprig]').forEach((el,i)=>{el.innerHTML=branchSVG(91+i*17)});
-{
-  const H=[[5,70,13,1],[15,118,10,0],[85,96,12,2],[95,58,11,1]];
-  $('hangs').innerHTML=H.map(([x,len,rad,c],i)=>'<div class="hang" style="left:'+x+'%;animation-delay:'+(-i*1.3)+'s;animation-duration:'+(4+i*.6)+'s"><svg width="'+(rad*2+6)+'" height="'+(len+rad+6)+'" viewBox="'+(-rad-3)+' 0 '+(rad*2+6)+' '+(len+rad+6)+'"><line x1="0" y1="0" x2="0" y2="'+(len-rad)+'" stroke="#dcb66b" stroke-width="1"/>'+ballSVG(0,len,rad,c,i%2===0)+'</svg></div>').join('');
-}
-
 /* ---------- garland ---------- */
 {
   let g='<path d="M-10 10 Q155 70 310 18 T630 10" fill="none" stroke="#2b2116" stroke-width="1.6"/>';
-  const cols=['#ffe7a8','#ff5d6c','#f3c86a','#ffffff','#ff9a5a'];
+  const cols=['#ffe7a8','#ffd27a','#fff6e0','#ffb84d','#ffe0a0'];
   for(let i=0;i<22;i++){
     const t=i/21,x=-10+t*640;
     const y=t<.5?(10*(1-2*t)**2+2*2*t*(1-2*t)*70+(2*t)**2*18)*0+0:0;
@@ -463,7 +347,7 @@ const sc=$('snow'),sx=sc.getContext('2d');let W=0,H=0,flakes=[],lights=[];
 function sprite(r,draw){const c=document.createElement('canvas');c.width=c.height=r*2;draw(c.getContext('2d'),r);return c}
 const dot=sprite(16,(g,r)=>{const gr=g.createRadialGradient(r,r,0,r,r,r);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,r*2,r*2)});
 const crystal=sprite(24,(g,r)=>{g.translate(r,r);g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=1.6;g.lineCap='round';for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,-r*.86);g.moveTo(0,-r*.5);g.lineTo(-r*.2,-r*.68);g.moveTo(0,-r*.5);g.lineTo(r*.2,-r*.68);g.stroke()}});
-const glow=['#ffd98f','#ff6b6b','#fff1cf','#e8404f'].map(c=>sprite(60,(g,r)=>{const gr=g.createRadialGradient(r,r,0,r,r,r);gr.addColorStop(0,c);gr.addColorStop(.55,c+'55');gr.addColorStop(1,c+'00');g.fillStyle=gr;g.fillRect(0,0,r*2,r*2)}));
+const glow=['#ffd98f','#f3c86a','#fff1cf','#ffb35a'].map(c=>sprite(60,(g,r)=>{const gr=g.createRadialGradient(r,r,0,r,r,r);gr.addColorStop(0,c);gr.addColorStop(.55,c+'55');gr.addColorStop(1,c+'00');g.fillStyle=gr;g.fillRect(0,0,r*2,r*2)}));
 function sizeSnow(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;sc.width=W*d;sc.height=H*d;sx.setTransform(d,0,0,d,0,0);
   const n=Math.round(W*H/7000);flakes=[];for(let i=0;i<n;i++)flakes.push(newFlake(true));
   lights=[];for(let i=0;i<Math.round(W*H/38000)+6;i++)lights.push({x:rnd(0,W),y:rnd(0,H),r:rnd(18,60),g:glow[i%4],p:rnd(0,6.28),s:rnd(.4,1.1)})}
@@ -571,9 +455,29 @@ $('open').addEventListener('click',()=>{
   document.body.classList.add('o1');sparkle(sxp,syp,70,6);
   const step=still?0:1;
   setTimeout(()=>document.body.classList.add('o2'),450*step);
-  setTimeout(()=>{document.body.classList.add('o3');sparkle(sxp,syp-40,90,8)},1250*step);
-  setTimeout(()=>{document.body.classList.add('opened');scrollTo(0,0);sparkle(innerWidth/2,innerHeight*.3,140,9);confetti(60,true)},2500*step);
+  setTimeout(()=>{document.body.classList.add('o3');sparkle(sxp,syp-40,90,8)},1350*step);
+  setTimeout(()=>{document.body.classList.add('o4');sparkle(innerWidth/2,innerHeight*.4,120,10)},2350*step);
+  setTimeout(()=>{document.body.classList.add('opened');scrollTo(0,0);confetti(70,true)},2900*step);
+  setTimeout(()=>{const c=$('card');if(c)c.classList.add('live')},4400*step);
 });
+
+
+/* ---------- 3D tilt: envelope before opening, card after ---------- */
+{
+  let tx=0,ty=0,cx=0,cy=0;
+  const env=$('env'),card=$('card');
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tx=Math.max(-.5,Math.min(.5,e.gamma/45));ty=Math.max(-.5,Math.min(.5,(e.beta-45)/60))});
+  (function tl(){
+    cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+    if(!still){
+      const t=performance.now()/1000;
+      if(!document.body.classList.contains('o4')){env.style.setProperty('--ey',(cx*26-6+Math.sin(t*.7)*3).toFixed(2)+'deg');env.style.setProperty('--ex',(10-cy*20+Math.cos(t*.6)*2).toFixed(2)+'deg')}
+      if(card&&card.classList.contains('live')){card.style.setProperty('--cy',(cx*7).toFixed(2)+'deg');card.style.setProperty('--cx',(-cy*5).toFixed(2)+'deg');card.style.setProperty('--gx',(50-cx*120).toFixed(1)+'%')}
+    }
+    requestAnimationFrame(tl);
+  })();
+}
 
 /* ---------- countdown ---------- */
 const party=new Date('2026-12-31T15:30:00+02:00');
@@ -583,7 +487,7 @@ function tick(){
   const el=$('cd');let s=Math.floor((party-Date.now())/1000);
   if(s<=0){el.outerHTML='<p class="cdone" id="cd">Праздник начался! 🥂</p>';return}
   const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
-  el.innerHTML=v.map((n,i)=>'<div><b>'+String(n).padStart(2,'0')+'</b><span>'+plural(n,lab[i])+'</span></div>').join('');
+  el.innerHTML=v.map((n,i)=>'<div><b>'+String(n).padStart(2,'0')+'</b><span>'+plural(n,lab[i])+'</span></div>').join('<em>:</em>');
 }
 tick();setInterval(tick,1000);
 
@@ -632,6 +536,8 @@ form.addEventListener('submit',e=>{
   form.hidden=true;
   $('atext').textContent=choice?(auto?'Спасибо, '+name+'! Ответ отправлен — Ирина будет очень рада тебя видеть ❤️':'Отлично, '+name+'! Откроется WhatsApp — просто нажмите «Отправить» ❤️'):(auto?'Спасибо, что ответили, '+name+'. Ирина будет скучать 🤍':'Спасибо, '+name+'. Откроется WhatsApp — нажмите «Отправить» 🤍');
   const a=$('answer');a.classList.remove('show');void a.offsetWidth;a.classList.add('show');
+  document.body.classList.add('answered');
+  if(auto)setTimeout(()=>$('final').scrollIntoView({behavior:still?'auto':'smooth',block:'center'}),1800);
   if(choice){const r=a.getBoundingClientRect();confetti(70,false);hearts(innerWidth/2,r.top)}
 });
 $('change').addEventListener('click',()=>{$('answer').classList.remove('show');form.hidden=false;form.scrollIntoView({behavior:'smooth',block:'center'})});
