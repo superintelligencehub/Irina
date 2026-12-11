@@ -196,11 +196,27 @@ body.opened .rise>:nth-child(2){animation-delay:.15s}body.opened .rise>:nth-chil
 .answer.show{display:block;animation:up .7s both}
 .answer p{font:italic 500 22px/1.35 "Cormorant Garamond",Georgia,serif;color:var(--champ)}
 .answer .btn{margin-top:12px}
+.rform{margin-top:18px;display:grid;gap:8px;animation:up .6s both}
+.rform[hidden]{display:none}
+.rq{text-align:center;font:italic 500 22px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--champ);margin-bottom:4px}
+.rform label{font:600 15px Manrope,sans-serif;color:var(--ink);margin-top:6px}
+.rform label small{font-weight:500;color:var(--soft)}
+.rform input{width:100%;min-height:54px;padding:0 16px;border-radius:14px;border:1px solid rgba(220,182,107,.45);background:rgba(248,239,220,.08);color:var(--ink);font:500 18px Manrope,sans-serif}
+.rform input::placeholder{color:rgba(205,216,207,.55)}
+.rform input:focus{outline:2px solid var(--gold2);outline-offset:1px}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 4px;font:600 15px Manrope,sans-serif}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(220,182,107,.5);background:rgba(255,255,255,.05);color:var(--gold2);font:500 26px/1 Manrope,sans-serif}
+.step b{min-width:34px;text-align:center;font:500 30px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold2)}
+.cnt[hidden]{display:none}
+.err{min-height:20px;color:#ffb4a8;font-size:14px;text-align:center}
+.alt{display:block;margin:6px auto 0;min-height:44px;padding:0 8px;border:0;background:none;color:var(--soft);font:500 15px Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px;text-align:center;line-height:44px}
 .beat{animation:beat .6s ease}
 @keyframes beat{30%{transform:scale(1.07)}60%{transform:scale(.97)}}
 .sway{animation:sway .9s ease}
 @keyframes sway{25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 .extra{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.extra .btn{font-size:15px;padding:0 10px;white-space:nowrap}
 .copied{text-align:center;color:var(--gold2);font-size:14px;margin-top:8px;min-height:22px}
 </style>
 <section class="band">
@@ -211,7 +227,18 @@ body.opened .rise>:nth-child(2){animation-delay:.15s}body.opened .rise>:nth-chil
       <button class="btn gold yes" id="yes">Я приду ❤️</button>
       <button class="btn no" id="no">К сожалению, не смогу</button>
     </div>
-    <div class="answer" id="answer" aria-live="polite"><p id="atext"></p><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Отправить ответ в WhatsApp</a></div>
+    <form class="rform" id="rform" hidden>
+      <p class="rq" id="rq">Как к вам обращаться?</p>
+      <label for="gname">Ваше имя</label>
+      <input id="gname" autocomplete="name" maxlength="80" placeholder="Например, тётя Галя" required>
+      <label for="gphone">Телефон <small>— если помните, можно не писать</small></label>
+      <input id="gphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+371 …">
+      <div class="cnt" id="cntrow"><span>Сколько вас будет?</span><div class="step"><button type="button" id="minus" aria-label="Меньше">−</button><b id="cnt" aria-live="polite">1</b><button type="button" id="plus" aria-label="Больше">+</button></div></div>
+      <p class="err" id="err" aria-live="polite"></p>
+      <button class="btn gold" type="submit" id="send">Отправить ответ</button>
+      <a class="alt" id="wa" href="#" target="_blank" rel="noopener">или ответить через WhatsApp</a>
+    </form>
+    <div class="answer" id="answer" aria-live="polite"><p id="atext"></p><button class="alt" id="change" type="button">Изменить ответ</button></div>
     <div class="extra">
       <button class="btn" id="share">Поделиться</button>
       <button class="btn" id="music2">Музыка</button>
@@ -271,6 +298,9 @@ body.opened .mus{display:grid}
 /* settings: Irina's WhatsApp number (digits with country code, e.g. 3712xxxxxxx) and the public link of this page */
 const PHONE='37125999483';
 const SHARE_URL='https://superintelligencehub.github.io/irina/';
+/* automatic replies: CallMeBot key from Irina's WhatsApp activation, and/or Google Apps Script web app URL for the guest list */
+const CMB_KEY='';
+const SHEET_URL='';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const $=id=>document.getElementById(id);
@@ -440,18 +470,49 @@ tick();setInterval(tick,1000);
 
 /* ---------- RSVP ---------- */
 const waLink=txt=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(txt);
-function answer(yes,btn){
-  const r=btn.getBoundingClientRect();
+let choice=null,count=1;
+const form=$('rform'),auto=!!(CMB_KEY||SHEET_URL);
+try{$('gname').value=localStorage.getItem('irina-name')||'';$('gphone').value=localStorage.getItem('irina-phone')||''}catch(e){}
+function msg(){
+  const n=$('gname').value.trim()||'Гость',ph=$('gphone').value.trim();
+  return choice?'✅ '+n+' придёт на твой День рождения 31 декабря'+(count>1?' (нас будет '+count+')':'')+'! ❤️'+(ph?' Тел.: '+ph:''):'❌ '+n+' не сможет прийти 31 декабря. Поздравляю заранее! 🤍'+(ph?' Тел.: '+ph:'');
+}
+function refreshWa(){$('wa').href=waLink(msg())}
+function pick(yes,btn){
+  choice=yes;
   $('yes').classList.toggle('done',yes);$('no').classList.toggle('done',!yes);
   btn.classList.remove('beat','sway');void btn.offsetWidth;btn.classList.add(yes?'beat':'sway');
-  if(yes){hearts(r.left+r.width/2,r.top+r.height/2);sparkle(r.left+r.width/2,r.top,50,6)}
-  $('atext').textContent=yes?'Ура! Ирина будет очень рада тебя видеть ❤️':'Очень жаль… Спасибо, что ответил(а). Ирина будет скучать 🤍';
-  $('wa').href=waLink(yes?'Ирина, с радостью приду на твой День рождения 31 декабря в 15:30! ❤️':'Ирина, к сожалению, не смогу прийти 31 декабря. Поздравляю тебя заранее! 🤍');
-  const a=$('answer');a.classList.remove('show');void a.offsetWidth;a.classList.add('show');
-  try{localStorage.setItem('irina-rsvp',yes?'yes':'no')}catch(e){}
+  const r=btn.getBoundingClientRect();
+  if(yes){hearts(r.left+r.width/2,r.top+r.height/2);sparkle(r.left+r.width/2,r.top,40,6)}
+  $('rq').textContent=yes?'Ура! Как к вам обращаться?':'Очень жаль… Как к вам обращаться?';
+  $('cntrow').hidden=!yes;$('answer').classList.remove('show');
+  form.hidden=false;$('err').textContent='';refreshWa();
+  setTimeout(()=>{form.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});if(!$('gname').value)$('gname').focus({preventScroll:true})},350);
 }
-$('yes').addEventListener('click',e=>answer(true,e.currentTarget));
-$('no').addEventListener('click',e=>answer(false,e.currentTarget));
+$('yes').addEventListener('click',e=>pick(true,e.currentTarget));
+$('no').addEventListener('click',e=>pick(false,e.currentTarget));
+$('minus').addEventListener('click',()=>{count=Math.max(1,count-1);$('cnt').textContent=count;refreshWa()});
+$('plus').addEventListener('click',()=>{count=Math.min(10,count+1);$('cnt').textContent=count;refreshWa()});
+$('gname').addEventListener('input',refreshWa);$('gphone').addEventListener('input',refreshWa);
+function deliver(){
+  const name=$('gname').value.trim(),phone=$('gphone').value.trim(),text=msg();
+  if(CMB_KEY){const u='https://api.callmebot.com/whatsapp.php?phone=%2B'+PHONE+'&apikey='+encodeURIComponent(CMB_KEY)+'&text='+encodeURIComponent(text);
+    try{fetch(u,{mode:'no-cors'}).catch(()=>{new Image().src=u})}catch(e){new Image().src=u}}
+  if(SHEET_URL){try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,phone,answer:choice?'yes':'no',count:choice?count:1})}).catch(()=>{})}catch(e){}}
+}
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('gname').value.trim();
+  if(!name){$('err').textContent='Пожалуйста, напишите ваше имя';$('gname').focus();return}
+  try{localStorage.setItem('irina-name',name);localStorage.setItem('irina-phone',$('gphone').value.trim());localStorage.setItem('irina-rsvp',choice?'yes':'no')}catch(e){}
+  if(!auto){refreshWa();location.href=$('wa').href;}
+  else deliver();
+  form.hidden=true;
+  $('atext').textContent=choice?(auto?'Спасибо, '+name+'! Ответ отправлен — Ирина будет очень рада тебя видеть ❤️':'Отлично, '+name+'! Откроется WhatsApp — просто нажмите «Отправить» ❤️'):(auto?'Спасибо, что ответили, '+name+'. Ирина будет скучать 🤍':'Спасибо, '+name+'. Откроется WhatsApp — нажмите «Отправить» 🤍');
+  const a=$('answer');a.classList.remove('show');void a.offsetWidth;a.classList.add('show');
+  if(choice){const r=a.getBoundingClientRect();confetti(70,false);hearts(innerWidth/2,r.top)}
+});
+$('change').addEventListener('click',()=>{$('answer').classList.remove('show');form.hidden=false;form.scrollIntoView({behavior:'smooth',block:'center'})});
 try{const v=localStorage.getItem('irina-rsvp');if(v){$('yes').classList.toggle('done',v==='yes');$('no').classList.toggle('done',v==='no')}}catch(e){}
 
 /* ---------- share ---------- */
