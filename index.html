@@ -300,6 +300,8 @@ const PHONE='37125999483';
 const SHARE_URL='https://superintelligencehub.github.io/irina/';
 /* automatic replies: CallMeBot key from Irina's WhatsApp activation, and/or Google Apps Script web app URL for the guest list */
 const CMB_KEY='';
+/* ntfy push notifications to Irina's phone (app ntfy, topic below) */
+const NTFY_TOPIC='irina-gosti-tpb6apw1';
 const SHEET_URL='';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -471,7 +473,7 @@ tick();setInterval(tick,1000);
 /* ---------- RSVP ---------- */
 const waLink=txt=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(txt);
 let choice=null,count=1;
-const form=$('rform'),auto=!!(CMB_KEY||SHEET_URL);
+const form=$('rform'),auto=!!(CMB_KEY||SHEET_URL||NTFY_TOPIC);
 try{$('gname').value=localStorage.getItem('irina-name')||'';$('gphone').value=localStorage.getItem('irina-phone')||''}catch(e){}
 function msg(){
   const n=$('gname').value.trim()||'Гость',ph=$('gphone').value.trim();
@@ -498,6 +500,7 @@ function deliver(){
   const name=$('gname').value.trim(),phone=$('gphone').value.trim(),text=msg();
   if(CMB_KEY){const u='https://api.callmebot.com/whatsapp.php?phone=%2B'+PHONE+'&apikey='+encodeURIComponent(CMB_KEY)+'&text='+encodeURIComponent(text);
     try{fetch(u,{mode:'no-cors'}).catch(()=>{new Image().src=u})}catch(e){new Image().src=u}}
+  if(NTFY_TOPIC){try{fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:NTFY_TOPIC,title:choice?'✅ Придёт: '+name:'❌ Не сможет: '+name,message:text,tags:[choice?'tada':'cry'],priority:4})}).catch(()=>{})}catch(e){}}
   if(SHEET_URL){try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,phone,answer:choice?'yes':'no',count:choice?count:1})}).catch(()=>{})}catch(e){}}
 }
 form.addEventListener('submit',e=>{
