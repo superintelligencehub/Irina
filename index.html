@@ -119,7 +119,7 @@ body.opened .rise>:nth-child(2){animation-delay:.15s}body.opened .rise>:nth-chil
     <p class="date">31 декабря · 15:30</p>
     <h1 class="name" data-t="Ирина"><span>Ирина</span></h1>
     <p class="sub">приглашает на свой День рождения</p>
-    
+    <svg class="orn" viewBox="0 0 260 18" aria-hidden="true"><defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#dcb66b" stop-opacity="0"/><stop offset=".5" stop-color="#f3d99c"/><stop offset="1" stop-color="#dcb66b" stop-opacity="0"/></linearGradient></defs><path d="M0 9H108M152 9H260" stroke="url(#og)"/><path d="M130 1L132.6 6.4 138 9 132.6 11.6 130 17 127.4 11.6 122 9 127.4 6.4Z" fill="#f3d99c"/><circle cx="115" cy="9" r="1.6" fill="#dcb66b"/><circle cx="145" cy="9" r="1.6" fill="#dcb66b"/></svg>
   </div>
 </section>
 
@@ -132,45 +132,16 @@ body.opened .rise>:nth-child(2){animation-delay:.15s}body.opened .rise>:nth-chil
 .paper .sig{margin-top:24px;text-align:right;font:500 17px Manrope,sans-serif;color:#5d7466}
 .paper .sig b{display:block;font:400 clamp(38px,10vw,48px)/1.1 "Marck Script",cursive;color:#9a6e26;margin-top:2px}
 </style>
-<section class="band">
-  <article class="card rise" id="card">
-    <svg class="orn orn-top" viewBox="0 0 260 18" aria-hidden="true"><defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#dcb66b" stop-opacity="0"/><stop offset=".5" stop-color="#f3d99c"/><stop offset="1" stop-color="#dcb66b" stop-opacity="0"/></linearGradient></defs><path d="M0 9H108M152 9H260" stroke="url(#og)"/><path d="M130 1L132.6 6.4 138 9 132.6 11.6 130 17 127.4 11.6 122 9 127.4 6.4Z" fill="#f3d99c"/><circle cx="115" cy="9" r="1.6" fill="#dcb66b"/><circle cx="145" cy="9" r="1.6" fill="#dcb66b"/></svg>
+<div class="slides" id="slides">
+<section class="slide" id="sl0" aria-label="Письмо">
+  <article class="paper rise" id="letter">
     <h2>Дорогие друзья!</h2>
-    <div class="ltext">
     <p>В этот волшебный день, когда весь мир готовится встречать Новый год, я хочу разделить с вами ещё один особенный праздник — мой День рождения!</p>
     <p>Приглашаю вас провести этот день в атмосфере радости, тепла, улыбок и незабываемых моментов.</p>
     <p>Буду счастлива видеть каждого из вас! ❤️</p>
-    </div>
     <p class="sig">С любовью,<b>Ирина</b></p>
-    <div class="details">
-    <div class="info">
-      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="#dcb66b" stroke-opacity=".5"/><rect x="13" y="15" width="18" height="16" rx="2" fill="none" stroke="#f3d99c" stroke-width="1.4"/><path d="M13 20h18M18 12.5v4M26 12.5v4" stroke="#f3d99c" stroke-width="1.4" stroke-linecap="round"/><text x="22" y="28.5" text-anchor="middle" font-family="Manrope,sans-serif" font-size="7.5" font-weight="700" fill="#f3d99c">31</text></svg><p><b>31 декабря, четверг</b><span>Начало в 15:30</span></p></div>
-      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="#dcb66b" stroke-opacity=".5"/><path d="M22 32s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z" fill="none" stroke="#f3d99c" stroke-width="1.4" stroke-linejoin="round"/><circle cx="22" cy="20" r="2.5" fill="none" stroke="#f3d99c" stroke-width="1.4"/></svg><p><b>Lindiki</b><span>Amālijas iela 12, Salaspils, Salaspils pilsēta, Salaspils novads, LV-2118</span><button class="addr" id="nav2">Открыть на карте</button></p></div>
-    </div>
-    </div>
-    <div class="cdwrap"><p class="cdl">До праздника осталось</p><div class="cd" id="cd"></div></div>
-    <div class="rsvp">
-      <button class="btn gold yes" id="yes">Я приду ❤️</button>
-      <button class="btn no" id="no">К сожалению, не смогу</button>
-    </div>
-    <form class="rform" id="rform" hidden>
-      <p class="rq" id="rq">Как к вам обращаться?</p>
-      <label for="gname">Ваше имя</label>
-      <input id="gname" autocomplete="name" maxlength="80" placeholder="Например, тётя Галя" required>
-      <label for="gphone">Телефон <small>— если помните, можно не писать</small></label>
-      <input id="gphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+371 …">
-      <div class="cnt" id="cntrow"><span>Сколько вас будет?</span><div class="step"><button type="button" id="minus" aria-label="Меньше">−</button><b id="cnt" aria-live="polite">1</b><button type="button" id="plus" aria-label="Больше">+</button></div></div>
-      <p class="err" id="err" aria-live="polite"></p>
-      <button class="btn gold" type="submit" id="send">Отправить ответ</button>
-      <a class="alt" id="wa" href="#" target="_blank" rel="noopener">или ответить через WhatsApp</a>
-    </form>
-    <div class="answer" id="answer" aria-live="polite"><p id="atext"></p><button class="alt" id="change" type="button">Изменить ответ</button></div>
-    <div class="extra">
-      <button class="btn ghost" id="nav" aria-haspopup="dialog">Как добраться 📍</button>
-      <button class="btn ghost" id="share">Поделиться ✨</button>
-    </div>
-    <p class="copied" id="copied" aria-live="polite"></p>
   </article>
+<button class="next" type="button" data-next>Детали праздника <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </section>
 
 <style>
@@ -207,6 +178,18 @@ body.opened .rise>:nth-child(2){animation-delay:.15s}body.opened .rise>:nth-chil
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .row2 .btn{min-height:50px;font-size:15px;padding:0 10px;white-space:nowrap}
 </style>
+<section class="slide" id="sl1" aria-label="Детали">
+  <div class="sec glass">
+    <h3>Детали праздника</h3>
+    <div class="info">
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="#dcb66b" stroke-opacity=".5"/><path d="M13 30h18v-7a2 2 0 0 0-2-2H15a2 2 0 0 0-2 2zM13 25.5c2 1.5 3.5 1.5 4.5 0s2.5-1.5 4.5 0 3.5 1.5 4.5 0 2.5-1.5 4.5 0M17 21v-3M22 21v-3M27 21v-3M17 15.5c0-1 .8-1.5.8-2.5M22 15.5c0-1 .8-1.5.8-2.5M27 15.5c0-1 .8-1.5.8-2.5" fill="none" stroke="#f3d99c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>День рождения Ирины</b><span>Праздник в канун Нового года</span></p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="#dcb66b" stroke-opacity=".5"/><rect x="13" y="15" width="18" height="16" rx="2" fill="none" stroke="#f3d99c" stroke-width="1.4"/><path d="M13 20h18M18 12.5v4M26 12.5v4" stroke="#f3d99c" stroke-width="1.4" stroke-linecap="round"/><text x="22" y="28.5" text-anchor="middle" font-family="Manrope,sans-serif" font-size="7.5" font-weight="700" fill="#f3d99c">31</text></svg><p><b>31 декабря</b><span>четверг</span></p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="#dcb66b" stroke-opacity=".5"/><circle cx="22" cy="22" r="9" fill="none" stroke="#f3d99c" stroke-width="1.4"/><path d="M22 16.5V22l3.5 2.5" fill="none" stroke="#f3d99c" stroke-width="1.4" stroke-linecap="round"/></svg><p><b>Начало в 15:30</b><span>Не опаздывайте — будет весело с первых минут</span></p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="#dcb66b" stroke-opacity=".5"/><path d="M22 32s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z" fill="none" stroke="#f3d99c" stroke-width="1.4" stroke-linejoin="round"/><circle cx="22" cy="20" r="2.5" fill="none" stroke="#f3d99c" stroke-width="1.4"/></svg><p><b>Lindiki</b><span>Amālijas iela 12, Salaspils, Salaspils pilsēta, Salaspils novads, LV-2118</span><button class="addr" id="nav2">Открыть на карте</button></p></div>
+    </div>
+    <button class="btn gold mapbtn" id="nav" aria-haspopup="dialog">Как добраться 📍</button>
+  </div>
+
 
 <style>
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
@@ -216,6 +199,13 @@ body.opened .rise>:nth-child(2){animation-delay:.15s}body.opened .rise>:nth-chil
 .cdone{margin-top:18px;text-align:center;font:italic 500 26px "Playfair Display",Georgia,serif;color:var(--gold2)}
 .cnote{text-align:center;color:var(--soft);margin-top:8px;font-size:15px}
 </style>
+
+  <div class="sec glass">
+    <h3>До праздника осталось</h3>
+    <div class="cd" id="cd"></div>
+  </div>
+<button class="next" type="button" data-next>Ответить <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</section>
 
 <style>
 .rsvp{display:grid;gap:12px;margin-top:20px}
@@ -249,6 +239,28 @@ body.opened .rise>:nth-child(2){animation-delay:.15s}body.opened .rise>:nth-chil
 .extra .btn{font-size:15px;padding:0 10px;white-space:nowrap}
 .copied{text-align:center;color:var(--gold2);font-size:14px;margin-top:8px;min-height:22px}
 </style>
+<section class="slide" id="sl2" aria-label="Ответ">
+  <div class="sec glass">
+    <h3>Ты придёшь?</h3>
+    <p class="cnote">Ответ поможет Ирине всё подготовить</p>
+    <div class="rsvp">
+      <button class="btn gold yes" id="yes">Я приду ❤️</button>
+      <button class="btn no" id="no">К сожалению, не смогу</button>
+    </div>
+    <form class="rform" id="rform" hidden>
+      <p class="rq" id="rq">Как к вам обращаться?</p>
+      <label for="gname">Ваше имя</label>
+      <input id="gname" autocomplete="name" maxlength="80" placeholder="Например, тётя Галя" required>
+      <label for="gphone">Телефон <small>— если помните, можно не писать</small></label>
+      <input id="gphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+371 …">
+      <div class="cnt" id="cntrow"><span>Сколько вас будет?</span><div class="step"><button type="button" id="minus" aria-label="Меньше">−</button><b id="cnt" aria-live="polite">1</b><button type="button" id="plus" aria-label="Больше">+</button></div></div>
+      <p class="err" id="err" aria-live="polite"></p>
+      <button class="btn gold" type="submit" id="send">Отправить ответ</button>
+      <a class="alt" id="wa" href="#" target="_blank" rel="noopener">или ответить через WhatsApp</a>
+    </form>
+    <div class="answer" id="answer" aria-live="polite"><p id="atext"></p><button class="alt" id="change" type="button">Изменить ответ</button></div>
+  </div>
+</section>
 
 <style>
 .final{position:relative;min-height:88svh;display:grid;place-items:center;text-align:center;padding:60px 20px max(80px,env(safe-area-inset-bottom))}
@@ -258,7 +270,7 @@ body.opened .rise>:nth-child(2){animation-delay:.15s}body.opened .rise>:nth-chil
 .final p{margin-top:18px;font:italic 500 clamp(22px,6vw,28px)/1.4 "Cormorant Garamond",Georgia,serif;color:var(--champ)}
 .final small{display:block;margin-top:34px;color:var(--soft);font-size:14px}
 </style>
-<section class="final" id="final">
+<section class="slide final" id="final" aria-label="До встречи">
   <svg class="branch b-bl" data-branch viewBox="0 0 260 200" aria-hidden="true"></svg>
   <svg class="branch b-br" data-branch viewBox="0 0 260 200" aria-hidden="true"></svg>
   <div>
@@ -267,39 +279,54 @@ body.opened .rise>:nth-child(2){animation-delay:.15s}body.opened .rise>:nth-chil
     <small>Ирина · 31 декабря · 15:30 · Lindiki, Salaspils</small>
   </div>
 </section>
+</div>
+<nav class="tabs" id="tabs" aria-label="Разделы приглашения">
+  <button data-i="0" aria-current="true">Письмо</button>
+  <button data-i="1">Детали</button>
+  <button data-i="2">Ответ</button>
+  <button data-i="3">До встречи</button>
+</nav>
 <style>
-.hero{padding:0 0 10px;overflow-x:clip}
-html{overflow-x:clip}
-.hero .branch{width:min(32vw,180px);top:-50px}
-.name{font-size:clamp(52px,15vw,88px);margin-top:0}
-.sub{font-size:clamp(18px,4.8vw,22px)}
-.garland{height:58px}
-.card{position:relative;max-width:480px;margin:0 auto;padding:22px clamp(18px,5vw,26px) 24px;border-radius:22px;background:linear-gradient(165deg,rgba(20,64,44,.93),rgba(9,40,27,.97));border:1px solid rgba(220,182,107,.38);box-shadow:0 26px 54px rgba(0,0,0,.45),0 0 40px rgba(220,182,107,.08),inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden;text-align:center}
-.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.orn-top{display:block;margin:0 auto 10px;width:min(220px,60vw);height:16px}
-.card h2{font:italic 500 clamp(26px,7vw,31px)/1.15 "Playfair Display",Georgia,serif;color:var(--gold2)}
-.ltext p{font:500 clamp(17px,4.6vw,19px)/1.45 "Cormorant Garamond",Georgia,serif;color:var(--champ);margin-top:8px}
-.card .sig{margin-top:12px;font:500 14px Manrope,sans-serif;color:var(--soft)}
-.card .sig b{display:block;font:400 clamp(34px,9vw,42px)/1.1 "Marck Script",cursive;color:var(--gold2)}
-.details{margin:18px 0 0;padding:4px 14px;border-radius:16px;background:rgba(0,0,0,.24);border:1px solid rgba(220,182,107,.2);text-align:left}
-.details .info{margin:0}
-.details .info div{grid-template-columns:32px minmax(0,1fr);gap:12px;padding:9px 0}
-.details .info svg{width:32px;height:32px}
-.details .info b{font-size:15.5px}.details .info span{font-size:13.5px}
-.details .addr{min-height:30px;font-size:14px}
-.cdwrap{margin-top:18px}
-.cdl{font:600 13px Manrope,sans-serif;color:var(--soft);margin-bottom:8px}
-.card .cd{margin-top:0;gap:8px}
-.card .cd div{padding:10px 2px 8px;border-radius:14px}
-.card .cd b{font-size:clamp(28px,8vw,36px)}
-.card .cdone{margin-top:6px}
-.card .rsvp{margin-top:20px;gap:10px}
-.card .rform{text-align:left}
-.btn.ghost{border:1px solid rgba(220,182,107,.3);background:transparent;color:var(--gold2);font-size:14.5px;min-height:48px;padding:0 10px;white-space:nowrap}
-.card .extra{margin-top:12px}
-.final{display:none;min-height:auto;padding:34px 20px max(70px,env(safe-area-inset-bottom))}
-body.answered .final{display:grid;animation:up .8s both}
-.final .branch{width:min(36vw,190px)}
+body.opened{overflow:hidden}
+.inv{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
+.garland{flex:none;height:50px}
+.hero{flex:none;padding:0 0 4px;overflow-x:clip}
+.hero .branch{width:min(30vw,170px);top:-46px}
+.hero .date{font-size:13px}
+.name{font-size:clamp(50px,14vw,84px);margin-top:0}
+.sub{font-size:clamp(17px,4.6vw,21px)}
+.orn{display:none}
+.slides{flex:1;min-height:0;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:8px 7vw 6px;scroll-padding:0 7vw}
+.slides::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 86vw;max-width:520px;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;padding:4px 2px 10px;transform-origin:50% 60%;will-change:transform}
+@media(min-width:640px){.slides{padding:8px calc(50vw - 260px) 6px}.slide{flex-basis:520px}}
+.slide>:first-child{margin-top:auto}.slide>:last-child{margin-bottom:auto}
+.slide .sec{margin-top:12px;width:100%}
+.slide .sec:first-child{margin-top:auto}
+.paper{margin:0 auto;padding:22px 20px 18px;width:100%}
+.paper h2{font-size:clamp(24px,6.6vw,30px)}
+.paper p{font-size:clamp(17px,4.6vw,19.5px);line-height:1.45;margin-top:10px}
+.paper .sig{margin-top:12px}.paper .sig b{font-size:clamp(32px,9vw,42px)}
+.glass{padding:16px 16px}
+.glass h3{font-size:clamp(22px,6vw,27px)}
+.info{margin-top:8px}.info div{padding:8px 0;gap:12px;grid-template-columns:38px minmax(0,1fr)}.info svg{width:38px;height:38px}
+.info b{font-size:16px}.info span{font-size:14px}
+.mapbtn{margin-top:10px;min-height:50px}
+.cd{margin-top:10px;gap:8px}.cd div{padding:10px 2px 8px}.cd b{font-size:clamp(28px,8vw,36px)}
+.cnote{margin-top:2px;font-size:14px}
+.rsvp{margin-top:12px;gap:10px}
+.final{min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px 8px;border-radius:22px;background:linear-gradient(180deg,rgba(24,72,52,.55),rgba(10,38,27,.65));border:1px solid var(--line)}
+.final>div{margin:auto 0}
+.final .branch{position:absolute;bottom:0;width:min(34vw,170px)}
+.final h2{font-size:clamp(34px,9.5vw,52px)}
+.next{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px auto 0;min-height:44px;padding:0 18px;border:0;background:none;color:var(--gold2);font:600 15px Manrope,sans-serif;flex:none}
+.next svg{animation:nudgeR 1.6s ease-in-out infinite}
+@keyframes nudgeR{50%{transform:translateX(4px)}}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px 10px max(10px,env(safe-area-inset-bottom))}
+.tabs button{min-height:44px;padding:0 4px;border-radius:999px;border:1px solid rgba(220,182,107,.35);background:rgba(10,38,27,.75);color:var(--soft);font:600 13.5px Manrope,sans-serif;white-space:nowrap}
+.tabs button[aria-current=true]{background:linear-gradient(180deg,#f6dea4,#d3a552);color:#1a3a2a;border-color:transparent}
+.tabs button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media(max-height:700px){.hero .date{display:none}.name{font-size:clamp(44px,12vw,64px)}.garland{height:34px}}
 </style>
 </main>
 
@@ -563,23 +590,11 @@ form.addEventListener('submit',e=>{
   form.hidden=true;
   $('atext').textContent=choice?(auto?'Спасибо, '+name+'! Ответ отправлен — Ирина будет очень рада тебя видеть ❤️':'Отлично, '+name+'! Откроется WhatsApp — просто нажмите «Отправить» ❤️'):(auto?'Спасибо, что ответили, '+name+'. Ирина будет скучать 🤍':'Спасибо, '+name+'. Откроется WhatsApp — нажмите «Отправить» 🤍');
   const a=$('answer');a.classList.remove('show');void a.offsetWidth;a.classList.add('show');
-  document.body.classList.add('answered');
-  if(auto)setTimeout(()=>$('final').scrollIntoView({behavior:still?'auto':'smooth',block:'center'}),1800);
   if(choice){const r=a.getBoundingClientRect();confetti(70,false);hearts(innerWidth/2,r.top)}
+  if(auto)setTimeout(()=>go(3),2600);
 });
 $('change').addEventListener('click',()=>{$('answer').classList.remove('show');form.hidden=false;form.scrollIntoView({behavior:'smooth',block:'center'})});
 try{const v=localStorage.getItem('irina-rsvp');if(v){$('yes').classList.toggle('done',v==='yes');$('no').classList.toggle('done',v==='no')}}catch(e){}
-
-/* ---------- share ---------- */
-$('share').addEventListener('click',async()=>{
-  const url=SHARE_URL||location.href;
-  const text='Приглашение на День рождения Ирины — 31 декабря в 15:30 ✨';
-  try{if(navigator.share){await navigator.share({title:'Приглашение Ирины',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
-  let copied=false;try{await navigator.clipboard.writeText(text+' '+url);copied=true}catch(e){}
-  $('copied').innerHTML='';
-  const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(text+' '+url);a.target='_blank';a.rel='noopener';a.textContent='Отправить в WhatsApp';a.style.color='inherit';
-  $('copied').append(copied?'Ссылка скопирована · ':'',a);
-});
 
 /* ---------- navigation sheet ---------- */
 {
@@ -597,6 +612,25 @@ $('share').addEventListener('click',async()=>{
   addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('show'))closeS()});
   $('copyad').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Amālijas iela 12, Salaspils, LV-2118');$('adok').textContent='Адрес скопирован'}catch(e){$('adok').textContent='Amālijas iela 12, Salaspils, LV-2118'}});
 }
+
+/* ---------- stacked swipe cards: one screen, swipe or tabs ---------- */
+const slides=$('slides'),cards=[...slides.querySelectorAll('.slide')],tabs=[...document.querySelectorAll('#tabs button')];
+let cur=0;
+function go(i){i=Math.max(0,Math.min(cards.length-1,i));const c=cards[i];slides.scrollTo({left:c.offsetLeft-(slides.clientWidth-c.offsetWidth)/2,behavior:still?'auto':'smooth'})}
+function look(){
+  const mid=slides.scrollLeft+slides.clientWidth/2;let best=0,bd=1e9;
+  cards.forEach((c,k)=>{const d=(c.offsetLeft+c.offsetWidth/2-mid)/c.offsetWidth,a=Math.min(1,Math.abs(d));
+    if(!still){c.style.transform='scale('+(1-a*.08).toFixed(3)+') translateY('+(a*14).toFixed(1)+'px)';c.style.opacity=(1-a*.45).toFixed(2)}
+    if(Math.abs(d)<bd){bd=Math.abs(d);best=k}});
+  if(best!==cur){cur=best;tabs.forEach((b,k)=>b.setAttribute('aria-current',k===best?'true':'false'))}
+}
+tabs.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>go(cur+1)));
+slides.addEventListener('scroll',()=>requestAnimationFrame(look),{passive:true});
+addEventListener('resize',()=>{go(cur);look()});
+addEventListener('keydown',e=>{if(!document.body.classList.contains('opened')||$('sheet').classList.contains('show')||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+look();
+new MutationObserver(()=>setTimeout(look,50)).observe(document.body,{attributes:true,attributeFilter:['class']});
 
 /* ---------- final confetti ---------- */
 let fin=false;
