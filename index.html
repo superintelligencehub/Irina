@@ -56,7 +56,7 @@ body.opened .screen1{opacity:0;transform:scale(1.08);pointer-events:none}
 .seal{position:absolute;left:50%;top:50%;z-index:6;width:clamp(64px,18vw,82px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#fff3cc 0,#f0cd7e 18%,#c9963f 46%,#93641f 74%,#6e4813 100%);box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 0 0 4px rgba(255,236,190,.25),inset 0 0 0 7px rgba(110,72,19,.55),inset 0 -6px 10px rgba(80,50,10,.5);transition:transform .45s ease,opacity .45s ease}
 .seal::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:radial-gradient(circle,transparent 62%,rgba(160,110,40,.9) 63%,rgba(120,80,25,.9) 70%,transparent 71%);-webkit-mask:repeating-conic-gradient(#000 0 9deg,transparent 9deg 12deg);mask:repeating-conic-gradient(#000 0 9deg,transparent 9deg 12deg)}
 .seal i{font:italic 500 clamp(30px,8vw,38px)/1 "Playfair Display",Georgia,serif;color:#6b4512;text-shadow:0 1px 0 rgba(255,240,200,.7),0 -1px 0 rgba(60,35,5,.5)}
-body.o1 .seal:not(.half){transform:scale(1.35);opacity:0}
+body.o1 .seal{transform:scale(1.35);opacity:0}
 body.o2 .flap{transform:rotateX(180deg);z-index:1}
 body.o3 .letter{transform:translateY(-52%);z-index:7}
 .openbtn{position:relative;z-index:2;min-height:56px;padding:0 30px;border:0;border-radius:999px;background:linear-gradient(180deg,#f6dea4,#d3a552);color:#1a3a2a;font:700 17px Manrope,sans-serif;box-shadow:0 10px 30px rgba(220,182,107,.35),inset 0 1px 0 rgba(255,255,255,.6);animation:glow 2.4s ease-in-out infinite}
@@ -75,7 +75,6 @@ body.o3 .letter{transform:translateY(-52%);z-index:7}
       <div class="pocket"><svg viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 35 L100 0" fill="none" stroke="#dcb66b" stroke-opacity=".55" stroke-width=".35"/><rect x="1.2" y="1.2" width="97.6" height="67.6" rx="1.5" fill="none" stroke="#dcb66b" stroke-opacity=".35" stroke-width=".25"/></svg></div>
       <p class="envtext">Для тебя особенное приглашение…</p>
       <div class="flap"><i class="ff"></i><i class="fb"></i></div>
-      <div class="shine"></div>
       <div class="seal" aria-hidden="true"><i>И</i></div>
     </div>
   </div>
@@ -95,42 +94,12 @@ body.o3 .letter{transform:translateY(-52%);z-index:7}
 .flap .ff{background:linear-gradient(180deg,#1f6346,#123f2d);box-shadow:inset 0 0 0 1px rgba(220,182,107,.3)}
 .flap .fb{transform:rotateX(180deg);background:linear-gradient(0deg,rgba(220,182,107,.35),transparent 60%),repeating-linear-gradient(45deg,#f8ebcb 0 7px,#efdbb0 7px 14px)}
 .env .seal{transform:translateZ(6px)}
-body.o1 .env .seal:not(.half){transform:translateZ(6px) scale(1.4);opacity:0}
+body.o1 .env .seal{transform:translateZ(6px) scale(1.4);opacity:0}
 body.o2 .flap{transform:rotateX(180deg) translateZ(4px)}
 body.o3 .env .letter{transform:translateY(-60%) translateZ(1px)}
 body.o4 .env .letter{transform:translateY(-70%) translateZ(520px) rotateX(-6deg);opacity:0;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .5s ease .45s}
 body.o4 .env{transform:rotateX(62deg) translateY(30%) scale(.8)!important;opacity:0;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .7s ease .3s}
 body.o4 .openbtn{opacity:0;transform:translateY(20px);transition:all .5s}
-</style>
-<style>
-/* premium, natural opening */
-.noise{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.envwrap::after{content:"";position:absolute;left:8%;right:8%;bottom:-9%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1;transition:opacity .8s,transform 1s}
-body.o4 .envwrap::after{opacity:0;transform:scale(.6)}
-body.o1 .envwrap{animation-play-state:paused}
-.env .back::before,.pocket::after,.flap .ff::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.flap .ff::after{clip-path:polygon(0 0,100% 0,50% 100%)}
-.shine{position:absolute;inset:0;border-radius:12px;pointer-events:none;transform:translateZ(5px);background:linear-gradient(115deg,transparent 30%,rgba(255,245,215,.16) 45%,rgba(255,255,255,.28) 50%,rgba(255,245,215,.16) 55%,transparent 70%) 160% 0/260% 100% no-repeat;animation:gl 5.5s ease-in-out 1.2s infinite}
-@keyframes gl{0%,60%{background-position:160% 0}100%{background-position:-60% 0}}
-body.o1 .shine{opacity:0;transition:opacity .3s}
-/* letter shadow from the flap */
-.letter::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 55%);transition:opacity 1.2s ease .3s;pointer-events:none}
-body.o2 .letter::after{opacity:0}
-/* seal cracks in two */
-body.o1 .env .seal:not(.half){transform:translateZ(6px)!important;opacity:0!important;transition:none!important}
-.half{position:absolute;left:50%;top:50%;z-index:9;pointer-events:none}
-.half.l{clip-path:polygon(0 0,52% 0,46% 22%,55% 41%,47% 60%,54% 79%,49% 100%,0 100%);animation:hl 1.1s cubic-bezier(.3,.1,.6,1) forwards}
-.half.r{clip-path:polygon(52% 0,100% 0,100% 100%,49% 100%,54% 79%,47% 60%,55% 41%,46% 22%);animation:hr 1.1s cubic-bezier(.3,.1,.6,1) forwards}
-@keyframes hl{0%{transform:translateZ(6px)}18%{transform:translateZ(14px) translateX(-4px) rotate(-6deg)}100%{transform:translateZ(60px) translate(-70px,140px) rotate(-55deg);opacity:0}}
-@keyframes hr{0%{transform:translateZ(6px)}18%{transform:translateZ(14px) translateX(4px) rotate(6deg)}100%{transform:translateZ(60px) translate(70px,150px) rotate(60deg);opacity:0}}
-/* paper-like flap with a soft bounce */
-.flap{transition:transform 1.35s cubic-bezier(.32,1.28,.48,1)!important}
-/* letter glides out, then floats toward you */
-.env .letter{transition:transform 1.5s cubic-bezier(.22,.8,.22,1),opacity .6s ease}
-body.o3 .env .letter{transform:translateY(-64%) translateZ(1px) rotate(-1.2deg)}
-body.o4 .env .letter{transform:translateY(-78%) translateZ(560px) rotateX(-4deg) rotate(0deg)!important;opacity:0;transition:transform 1.25s cubic-bezier(.6,0,.2,1),opacity .55s ease .7s!important}
-body.o4 .env{transform:rotateX(58deg) translateY(34%) scale(.82)!important;opacity:0;transition:transform 1.25s cubic-bezier(.6,0,.2,1),opacity .8s ease .35s!important}
-body.o1 .openbtn,body.o1 .envtext{opacity:0;transform:translateY(16px);transition:all .6s ease;pointer-events:none}
 </style>
 <style>
 .scene{position:fixed;inset:0;z-index:1;display:block;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 0 84px;background:radial-gradient(120% 80% at 50% 45%,transparent 30%,rgba(10,6,2,.6)),url(bg.jpg) center/cover fixed;opacity:0;visibility:hidden;transition:opacity 1s ease .1s}
@@ -413,30 +382,17 @@ $('musimg').addEventListener('click',()=>setMusic(!playing));
 
 /* ---------- envelope opening (green envelope → living picture) ---------- */
 let opened=false;
-function sfx(kind){
-  try{ if(!initAudio())return; ac.resume&&ac.resume();
-    const t=ac.currentTime,len=kind==='crack'?.18:kind==='rustle'?.9:.7;
-    const b=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),d=b.getChannelData(0);
-    for(let i=0;i<d.length;i++){const x=i/d.length;d[i]=(Math.random()*2-1)*(kind==='crack'?Math.pow(1-x,6):Math.sin(Math.PI*x)*(.55+.45*Math.random()))}
-    const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();src.buffer=b;
-    f.type=kind==='crack'?'highpass':kind==='rustle'?'bandpass':'lowpass';f.frequency.value=kind==='crack'?1800:kind==='rustle'?2600:900;f.Q.value=.7;
-    g.gain.value=kind==='crack'?.5:kind==='rustle'?.16:.22;
-    if(kind==='whoosh'){f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2400,t+.6)}
-    src.connect(f);f.connect(g);g.connect(ac.destination);src.start(t);
-  }catch(e){}
-}
 $('open').addEventListener('click',()=>{
   if(opened)return;opened=true;
-  initAudio();
-  const seal=document.querySelector('.seal'),sr=seal.getBoundingClientRect();
+  setMusic(true);
+  const sr=document.querySelector('.seal').getBoundingClientRect();
   const sxp=sr.left+sr.width/2,syp=sr.top+sr.height/2;
-  for(const side of['l','r']){const h=seal.cloneNode(true);h.classList.add('half',side);h.setAttribute('aria-hidden','true');seal.parentNode.appendChild(h)}
-  document.body.classList.add('o1');sfx('crack');sparkle(sxp,syp,40,4);
+  document.body.classList.add('o1');sparkle(sxp,syp,70,6);
   const step=still?0:1;
-  setTimeout(()=>{document.body.classList.add('o2');sfx('rustle')},520*step);
-  setTimeout(()=>{document.body.classList.add('o3');sfx('rustle');sparkle(sxp,syp-60,50,5)},1600*step);
-  setTimeout(()=>{document.body.classList.add('o4');sfx('whoosh');sparkle(innerWidth/2,innerHeight*.35,110,9)},3000*step);
-  setTimeout(()=>{document.body.classList.add('opened');setMusic(true);confetti(80,true);startLive()},3700*step);
+  setTimeout(()=>document.body.classList.add('o2'),450*step);
+  setTimeout(()=>{document.body.classList.add('o3');sparkle(sxp,syp-40,90,8)},1350*step);
+  setTimeout(()=>{document.body.classList.add('o4');sparkle(innerWidth/2,innerHeight*.4,120,10)},2350*step);
+  setTimeout(()=>{document.body.classList.add('opened');confetti(80,true);startLive()},2800*step);
 });
 /* tilt the green envelope */
 {
