@@ -210,6 +210,7 @@ body.opened .rise>:nth-child(2){animation-delay:.15s}body.opened .rise>:nth-chil
 .step b{min-width:34px;text-align:center;font:500 30px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold2)}
 .cnt[hidden]{display:none}
 .err{min-height:20px;color:#ffb4a8;font-size:14px;text-align:center}
+.alt[hidden]{display:none}
 .alt{display:block;margin:6px auto 0;min-height:44px;padding:0 8px;border:0;background:none;color:var(--soft);font:500 15px Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px;text-align:center;line-height:44px}
 .beat{animation:beat .6s ease}
 @keyframes beat{30%{transform:scale(1.07)}60%{transform:scale(.97)}}
@@ -301,7 +302,7 @@ const SHARE_URL='https://superintelligencehub.github.io/irina/';
 /* automatic replies: CallMeBot key from Irina's WhatsApp activation, and/or Google Apps Script web app URL for the guest list */
 const CMB_KEY='';
 /* ntfy push notifications to Irina's phone (app ntfy, topic below) */
-const NTFY_TOPIC='irina-gosti-tpb6apw1';
+const NTFY_TOPIC='';
 const SHEET_URL='';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -474,6 +475,7 @@ tick();setInterval(tick,1000);
 const waLink=txt=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(txt);
 let choice=null,count=1;
 const form=$('rform'),auto=!!(CMB_KEY||SHEET_URL||NTFY_TOPIC);
+if(!auto){$('gphone').hidden=true;document.querySelector('label[for=gphone]').hidden=true}
 try{$('gname').value=localStorage.getItem('irina-name')||'';$('gphone').value=localStorage.getItem('irina-phone')||''}catch(e){}
 function msg(){
   const n=$('gname').value.trim()||'Гость',ph=$('gphone').value.trim();
@@ -503,6 +505,7 @@ function deliver(){
   if(NTFY_TOPIC){try{fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:NTFY_TOPIC,title:choice?'✅ Придёт: '+name:'❌ Не сможет: '+name,message:text,tags:[choice?'tada':'cry'],priority:4})}).catch(()=>{})}catch(e){}}
   if(SHEET_URL){try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,phone,answer:choice?'yes':'no',count:choice?count:1})}).catch(()=>{})}catch(e){}}
 }
+if(!auto){$('send').textContent='Ответить в WhatsApp';$('wa').hidden=true}
 form.addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('gname').value.trim();
