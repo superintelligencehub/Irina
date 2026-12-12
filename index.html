@@ -505,7 +505,7 @@ try{const v=localStorage.getItem('irina-rsvp');if(v){$('yes').classList.toggle('
     if(IOS){tryApp('comgooglemaps://?daddr='+E+'&directionsmode=driving',webG);return}
     return false});
   bind('wz',()=>{
-    if(AND){location.href='intent://ul?ll='+WLL+'&navigate=yes#Intent;scheme=waze;package=com.waze;S.browser_fallback_url='+encodeURIComponent(webW)+';end';return}
+    if(AND){location.href='intent://www.waze.com/ul?ll='+encodeURIComponent(WLL)+'&navigate=yes&zoom=17#Intent;scheme=https;package=com.waze;S.browser_fallback_url='+encodeURIComponent(webW)+';end';return}
     if(IOS){tryApp('waze://?ll='+WLL+'&navigate=yes',webW);return}
     return false});
   bind('am',()=>{if(IOS){tryApp('maps://?daddr='+E+'&dirflg=d',webA);return}return false});
