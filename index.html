@@ -515,6 +515,25 @@ try{const v=localStorage.getItem('irina-rsvp');if(v){$('yes').classList.toggle('
   bind('am',()=>{if(IOS){tryApp('maps://?daddr='+E+'&dirflg=d',webA);return}return false});
 }
 }
+
+/* ---------- auto-update: reload when a new version is published ---------- */
+{
+  const BUILD='2026-12-12a';
+  let newV='';
+  const busy=()=>document.querySelector('.sheet.show,.finale.show')!==null;
+  function go(){
+    try{ if(sessionStorage.getItem('upd')===newV)return; sessionStorage.setItem('upd',newV) }catch(e){}
+    const u=new URL(location.href); u.searchParams.set('u',newV); location.replace(u.toString());
+  }
+  function apply(){ if(!newV||busy())return;
+    if(!document.body.classList.contains('opened')||document.visibilityState==='hidden')go() }
+  async function check(){
+    try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+      const v=(await r.text()).trim(); if(v&&v!==BUILD){newV=v;apply()}}catch(e){}
+  }
+  check(); setInterval(check,3*60*1000);
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ newV&&!busy()?go():check() } else apply() });
+}
 </script>
 </body>
 </html>
