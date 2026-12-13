@@ -33,6 +33,20 @@ canvas.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .msg{position:absolute;left:20.5%;top:34.6%;width:59%;height:12.7%;display:flex;flex-direction:column;justify-content:center;gap:1.2cqw;text-align:center;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:2.3cqw;line-height:1.28;color:#33220f;white-space:nowrap;pointer-events:none;text-shadow:0 1px 0 rgba(255,250,235,.6)}
 .msg p{margin:0}
 .ribtxt{position:absolute;left:26.2%;top:47.55%;width:45%;height:3.6%;display:flex;align-items:center;justify-content:center;font-family:Lora,Georgia,serif;font-style:italic;font-weight:600;font-size:2.22cqw;color:#3a2410;white-space:nowrap;pointer-events:none;text-shadow:0 1px 0 rgba(255,240,200,.5)}
+.wx{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));z-index:55;width:min(92vw,430px);translate:-50% -140%;transition:translate .7s cubic-bezier(.2,.9,.25,1.15);padding:14px 16px 15px;border-radius:20px;background:linear-gradient(160deg,rgba(18,64,48,.985),rgba(6,24,15,.99));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(220,182,107,.55);box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(243,217,156,.25);color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+.wx.show{translate:-50% 0}
+.wx .wh{display:flex;align-items:center;gap:12px;padding-right:26px}
+.wx .wi{font-size:42px;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.wx .wt{flex:1;min-width:0}
+.wx .wl{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.wx .wd{font:600 19px/1.25 "Playfair Display",Georgia,serif;color:var(--gold2);margin-top:2px}
+.wx .wn{font-size:14.5px;color:var(--soft);margin-top:2px}
+.wx .wx-x{position:absolute;right:8px;top:6px;width:34px;height:34px;border:0;background:none;color:var(--gold2);font-size:24px;line-height:34px;cursor:pointer}
+.wx .wa{margin-top:11px;padding:10px 12px;border-radius:14px;background:rgba(244,230,201,.08);border:1px solid rgba(220,182,107,.25);font-size:15.5px;line-height:1.42;color:var(--champ)}
+.wx .wa b{color:var(--gold2)}
+.wx .wa p{margin:0}.wx .wa p+p{margin-top:6px}
+.wxbtn{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:45;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,230,170,.75);background:radial-gradient(circle at 35% 30%,#2a5a45,#0b2a1d);color:var(--gold2);font-size:25px;display:none;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.wxbtn.on{display:block}
 </style>
 </head>
 <body>
@@ -232,6 +246,10 @@ body.opened .mus{display:grid}
   </form>
 </div>
 <div class="toast" id="toast" aria-live="polite"></div>
+<div class="wx" id="wx" role="status" aria-live="polite"><button class="wx-x" id="wxx" aria-label="Закрыть">×</button>
+  <div class="wh"><div class="wi" id="wxi">❄️</div><div class="wt"><div class="wl" id="wxl">Погода 31 декабря · Salaspils</div><div class="wd" id="wxd"></div><div class="wn" id="wxn"></div></div></div>
+  <div class="wa" id="wxa"></div></div>
+<button class="wxbtn" id="wxb" aria-label="Погода и дорога">🌨</button>
 <button class="mus" id="mus" aria-label="Включить или выключить музыку" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></svg></button>
 <div class="finale" id="finale" aria-live="polite"><div><p id="ftext">С нетерпением жду встречи!<br>Давайте вместе создадим незабываемые воспоминания! 🥂✨</p><small id="fsub">Сейчас откроется WhatsApp — нажмите «Отправить»</small></div></div>
 <canvas class="layer" id="fx"></canvas>
@@ -516,9 +534,62 @@ try{const v=localStorage.getItem('irina-rsvp');if(v){$('yes').classList.toggle('
 }
 }
 
+/* ---------- weather on the party day (31 Dec only): forecast + road advice ---------- */
+{
+  const LAT=56.88873,LON=24.33191,DAY='2026-12-31';
+  const qs=new URLSearchParams(location.search),TEST=qs.has('wxtest');
+  const riga=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Riga'}).format(new Date());
+  const inWindow=riga==='2026-12-31';
+  if(TEST||inWindow){
+    const day=TEST?riga:DAY, isToday=day===riga;
+    const W={0:['☀️','Ясно'],1:['🌤','Преимущественно ясно'],2:['⛅','Переменная облачность'],3:['☁️','Пасмурно'],45:['🌫','Туман'],48:['🌫','Туман с изморозью'],51:['🌦','Морось'],53:['🌦','Морось'],55:['🌧','Сильная морось'],56:['🧊','Ледяная морось'],57:['🧊','Ледяная морось'],61:['🌧','Небольшой дождь'],63:['🌧','Дождь'],65:['🌧','Сильный дождь'],66:['🧊','Ледяной дождь'],67:['🧊','Сильный ледяной дождь'],71:['🌨','Небольшой снег'],73:['🌨','Снег'],75:['❄️','Сильный снегопад'],77:['🌨','Снежная крупа'],80:['🌦','Ливень'],81:['🌧','Ливень'],82:['🌧','Сильный ливень'],85:['🌨','Снегопад'],86:['❄️','Сильный снегопад'],95:['⛈','Гроза'],96:['⛈','Гроза'],99:['⛈','Гроза']};
+    const ORDER=[0,1,2,3,51,53,61,80,45,48,55,63,71,77,81,85,73,65,82,75,86,56,57,66,67,95,96,99];
+    const sev=c=>ORDER.indexOf(c);
+    const url='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+'&hourly=temperature_2m,apparent_temperature,precipitation,snowfall,weather_code,wind_gusts_10m,visibility&wind_speed_unit=ms&timezone=Europe%2FRiga&start_date='+day+'&end_date='+day;
+    const $=id=>document.getElementById(id), card=$('wx'), btn=$('wxb');
+    const show=()=>{card.classList.add('show');btn.classList.remove('on')};
+    const hide=()=>{card.classList.remove('show');btn.classList.add('on')};
+    $('wxx').onclick=hide; btn.onclick=show;
+    const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+'°';
+    function render(h){
+      const idx=h.time.map((t,i)=>[+t.slice(11,13),i]).filter(([hr])=>hr>=13&&hr<=23).map(([,i])=>i);
+      if(!idx.length)return false;
+      const at=k=>idx.map(i=>h[k][i]);
+      const temps=at('temperature_2m'),feels=at('apparent_temperature'),codes=at('weather_code'),pr=at('precipitation'),sn=at('snowfall'),gust=at('wind_gusts_10m'),vis=at('visibility');
+      if(temps.some(v=>v==null))return false;
+      const i15=idx.findIndex(i=>+h.time[i].slice(11,13)===15);
+      const t15=Math.round(temps[i15<0?0:i15]), tmin=Math.round(Math.min(...temps)), fmin=Math.round(Math.min(...feels));
+      const worst=codes.reduce((a,c)=>sev(c)>sev(a)?c:a,codes[0]);
+      const snowSum=sn.reduce((a,b)=>a+(b||0),0), prSum=pr.reduce((a,b)=>a+(b||0),0), gmax=Math.max(...gust), vmin=Math.min(...vis.map(v=>v==null?1e9:v));
+      const [ico,txt]=W[worst]||['🌡','Погода'];
+      $('wxi').textContent=ico; btn.textContent=ico;
+      $('wxl').textContent=(isToday?'Сегодня':'Прогноз на 31 декабря')+' · Salaspils';
+      $('wxd').textContent=txt+', '+sg(t15);
+      $('wxn').textContent='Вечером до '+sg(tmin)+', ощущается как '+sg(fmin);
+      const tips=[];
+      const ice=[56,57,66,67].some(c=>codes.includes(c))||(prSum>0.2&&Math.min(...temps)<=1.5&&Math.max(...temps)>=-2);
+      if(ice)tips.push('<b>Возможен гололёд.</b> Дороги и тротуары могут быть очень скользкими: снизьте скорость, тормозите плавно и держите увеличенную дистанцию.');
+      if(snowSum>=1||codes.some(c=>[73,75,85,86].includes(c)))tips.push('<b>Снегопад.</b> Дороги может замести: выезжайте немного заранее и полностью очистите машину от снега, включая крышу и фары.');
+      else if(snowSum>0)tips.push('<b>Небольшой снег.</b> Местами скользко, будьте внимательны на поворотах и перекрёстках.');
+      if(codes.some(c=>c===45||c===48)||vmin<1000)tips.push('<b>Туман.</b> Видимость снижена: включите ближний свет и противотуманные фары, не обгоняйте без необходимости.');
+      if(gmax>=15)tips.push('<b>Сильный ветер,</b> порывы до '+Math.round(gmax)+' м/с. Крепко держите руль на открытых участках.');
+      if(tmin<=-12)tips.push('<b>Сильный мороз.</b> Прогрейте машину заранее и оденьтесь потеплее.');
+      if(!tips.length)tips.push('<b>Погода для поездки хорошая.</b> Но в праздничный день на дорогах много машин, будьте внимательны и не спешите.');
+      tips.push('Если планируете поднять бокал 🥂, оставьте машину дома и вызовите такси.');
+      $('wxa').innerHTML=tips.map(t=>'<p>'+t+'</p>').join('');
+      return true;
+    }
+    function go(){
+      fetch(url).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.hourly&&render(j.hourly))setTimeout(show,2600) }).catch(()=>{});
+    }
+    if(document.body.classList.contains('opened'))go();
+    else new MutationObserver((m,o)=>{if(document.body.classList.contains('opened')){o.disconnect();go()}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+  }
+}
+
 /* ---------- auto-update: reload when a new version is published ---------- */
 {
-  const BUILD='2026-12-12a';
+  const BUILD='2026-12-13a';
   let newV='';
   const busy=()=>document.querySelector('.sheet.show,.finale.show')!==null;
   function go(){
