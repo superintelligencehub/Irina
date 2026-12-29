@@ -62,6 +62,14 @@ canvas.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .bye{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:28px;text-align:center;background:radial-gradient(circle at 50% 30%,#174a36,#06180f 70%);color:var(--champ)}
 body.over .bye{display:grid}
 body.over>*:not(.bye):not(script){display:none!important}
+.banya{position:fixed;inset:0;z-index:30;display:none;overflow:auto;background:#0b2a1d}
+.banya::before{content:"";position:fixed;inset:-40px;background:url(bg.jpg) center/cover;filter:blur(10px) brightness(.55)}
+body.banya-on .banya{display:grid;place-items:center}
+body.banya-on>*:not(.banya):not(#sheet):not(script){display:none!important}
+.bcard{position:relative;width:min(100vw,calc(100dvh*794/1123),794px);aspect-ratio:794/1123;box-shadow:0 0 50px rgba(0,0,0,.6)}
+.bcard img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bcard button{position:absolute;left:25.5%;top:80%;width:49.5%;height:9%;border:0;border-radius:16px;background:transparent;color:transparent;font-size:1px;-webkit-tap-highlight-color:rgba(255,230,170,.25)}
+.bcard button:focus-visible{outline:2px solid #f3d99c}
 .bye img{width:96px;height:96px;border-radius:22px;margin:0 auto 18px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .bye h2{margin:0 0 12px;font:400 40px/1.15 "Marck Script",cursive;color:var(--gold2)}
 .bye p{margin:0 auto 12px;max-width:340px;font:17px/1.5 Manrope,system-ui,sans-serif;color:var(--soft)}
@@ -277,6 +285,7 @@ body.opened .mus{display:grid}
     <div class="row2"><button class="btn send" id="iadd">📲 Добавить</button><button class="btn" id="ilater">Не сейчас</button></div>
   </div>
 </div>
+<div class="banya" id="banya"><div class="bcard"><img id="banyaimg" alt="Дорогие друзья! Приглашаем в баню 1 января с 17:00. Ждём вас, чтобы вместе согреться, отдохнуть и начать Новый год с лёгким паром! Lindiki, Amālijas iela 12, Salaspils" width="1588" height="2246"><button id="bnav" aria-haspopup="dialog">Lindiki, Amālijas iela 12, Salaspils: как добраться</button></div></div>
 <div class="bye" id="bye"><div><img src="icon-192.png" alt=""><h2>Спасибо, что были с нами!</h2><p>Праздник позади, а тёплые воспоминания остаются. Спасибо за улыбки, поздравления и прекрасный вечер ❤️</p><p style="font-style:italic;color:var(--gold2)">С любовью, Ирина</p><div class="rm" id="byerm">Значок приглашения больше не нужен — его можно удалить: долго нажмите на него на экране телефона → «Удалить».</div></div></div>
 <button class="mus" id="mus" aria-label="Включить или выключить музыку" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></svg></button>
 <div class="finale" id="finale" aria-live="polite"><div><p id="ftext">С нетерпением жду встречи!<br>Давайте вместе создадим незабываемые воспоминания! 🥂✨</p><small id="fsub">Сейчас откроется WhatsApp — нажмите «Отправить»</small></div></div>
@@ -531,7 +540,7 @@ try{const v=localStorage.getItem('irina-rsvp');if(v){$('yes').classList.toggle('
   const sh=$('sheet');let back=null;
   const openS=e=>{back=e.currentTarget;sh.classList.add('show');$('adok').textContent='';apps.querySelector('a').focus()};
   const closeS=()=>{sh.classList.remove('show');if(back)back.focus()};
-  $('nav').addEventListener('click',openS);$('nav2').addEventListener('click',openS);
+  $('bnav').addEventListener('click',openS);$('nav').addEventListener('click',openS);$('nav2').addEventListener('click',openS);
   $('shclose').addEventListener('click',closeS);
   sh.addEventListener('click',e=>{if(e.target===sh)closeS()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('show'))closeS()});
@@ -621,7 +630,17 @@ try{const v=localStorage.getItem('irina-rsvp');if(v){$('yes').classList.toggle('
   const riga=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Riga'}).format(new Date());
   const OVER=(riga>='2027-01-01'&&!qs.has('keep'))||qs.has('byetest');
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  if(OVER){ document.body.classList.add('over'); if(!standalone)document.getElementById('byerm').style.display='none'; }
+  if(!standalone)document.getElementById('byerm').style.display='none';
+  /* 1 января с 06:00 (Рига) вместо приглашения показывается открытка в баню, со 2 января 06:00 — экран благодарности */
+  const BANYA_FROM=Date.parse('2027-01-01T06:00:00+02:00'), BANYA_TO=Date.parse('2027-01-02T06:00:00+02:00');
+  function mode(){
+    const n=Date.now(), rd=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Riga'}).format(new Date()), b=document.body.classList;
+    const bath=!qs.has('keep')&&!qs.has('byetest')&&((n>=BANYA_FROM&&n<BANYA_TO)||qs.has('banyatest'));
+    if(bath&&!b.contains('banya-on')){ document.getElementById('banyaimg').src='banya.jpg'; document.title='Приглашение в баню · 1 января'; const m=document.getElementById('mus'); if(m.classList.contains('on'))m.click() }
+    b.toggle('banya-on',bath);
+    b.toggle('over',!bath&&((rd>='2027-01-01'&&!qs.has('keep'))||qs.has('byetest')));
+  }
+  mode(); setInterval(mode,30000); document.addEventListener('visibilitychange',mode);
   if('serviceWorker' in navigator&&!OVER){ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})) }
   let deferred=null;
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
@@ -653,7 +672,7 @@ try{const v=localStorage.getItem('irina-rsvp');if(v){$('yes').classList.toggle('
 
 /* ---------- auto-update: reload when a new version is published ---------- */
 {
-  const BUILD='2026-12-13b';
+  const BUILD='2026-12-29a';
   let newV='';
   const busy=()=>document.querySelector('.sheet.show,.finale.show')!==null;
   function go(){
